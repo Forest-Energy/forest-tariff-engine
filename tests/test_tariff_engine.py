@@ -996,7 +996,37 @@ class TestEThekwiniNetBillingCharge:
 
     def test_other_tariffs_zero_and_no_display_duplicate(self):
         from tariff_engine.rates import _get_raw_tariff_data
-        assert get_tariff_rates("eThekwini Business Scale 1").export_network_charge_kva == 0.0
+        assert get_tariff_rates("eThekwini Commercial TOU").export_network_charge_kva == 0.0
         assert get_tariff_rates("Eskom Miniflex").export_network_charge_kva == 0.0
         for v in _get_raw_tariff_data()["providers"]["eThekwini"]["versions"]:
             assert "other_charges" not in v["tariffs"][self.NAME]
+
+
+class TestEThekwiniBusinessNetBilling:
+    """Business Net Billing on Scale 1, 2026/27 (tariff-rates-2026-2027.pdf p13;
+    final tables pp227-228): feed-in 122.60 c/kWh all seasons, ancillary network
+    charge R161.58/kVA/month on inverter size, any voltage."""
+
+    NAME = "eThekwini Business Scale 1"
+
+    def test_2026_feed_in_and_network_charge(self):
+        t = get_tariff_rates(self.NAME)
+        exp = (t.export_hd_peak, t.export_hd_standard, t.export_hd_off_peak,
+               t.export_ld_peak, t.export_ld_standard, t.export_ld_off_peak)
+        assert all(math.isclose(x, 1.2260, rel_tol=1e-12) for x in exp)
+        assert t.export_network_charge_kva == 161.58
+        assert (t.supply_voltage, t.voltage_surcharge_pct) == (None, 0.0)
+
+    def test_flat_charge_ignores_voltage(self):
+        assert get_tariff_rates(self.NAME, voltage="11kV").export_network_charge_kva == 161.58
+
+    def test_import_and_service_unchanged(self):
+        t = get_tariff_rates(self.NAME)
+        assert round(t.hd_peak * 100, 2) == 415.47 and round(t.ld_peak * 100, 2) == 400.89
+        assert math.isclose(t.service_charge_pa, 528.16 * 12, rel_tol=1e-9)
+
+    def test_2025_has_no_net_billing(self):
+        import datetime as _dt
+        from tariff_engine import get_tariff_rates_for_date
+        t = get_tariff_rates_for_date(self.NAME, _dt.date(2025, 8, 1))
+        assert t.export_hd_peak is None and t.export_network_charge_kva == 0.0
