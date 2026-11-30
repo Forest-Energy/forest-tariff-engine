@@ -4591,10 +4591,22 @@
                   "O": 400.89
                 }
               },
-              "export_c_per_kwh": null,
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 122.6,
+                  "S": 122.6,
+                  "O": 122.6
+                },
+                "LD": {
+                  "P": 122.6,
+                  "S": 122.6,
+                  "O": 122.6
+                }
+              },
               "service_r_month": 528.16,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 0
+              "demand_r_kva_month": 0,
+              "export_network_charge_r_kva_month": 161.58
             },
             "eThekwini Commercial TOU": {
               "type": "municipal_tou",

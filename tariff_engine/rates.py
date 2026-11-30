@@ -372,12 +372,15 @@ def _resolve_tariff_rates(
         net_cap *= m
         demand *= m
 
-    # Net billing network charge by supply voltage (R/kVA/month of inverter
-    # size). Same voltage as the surcharge; a voltage with no published value
-    # (eThekwini 275 kV) is 0.
+    # Net billing network charge (R/kVA/month of inverter size). Either a
+    # per-voltage table (eThekwini ITOU: same voltage as the surcharge; a
+    # voltage with no published value, e.g. 275 kV, is 0) or a single number
+    # for any voltage (eThekwini Business Scale 1).
     export_network = 0.0
     net_billing = data.get("export_network_charge_r_kva_month")
-    if net_billing:
+    if isinstance(net_billing, (int, float)):
+        export_network = float(net_billing)
+    elif net_billing:
         if supply_voltage is None:
             supply_voltage = voltage if voltage in net_billing else data.get("default_voltage")
         export_network = float(net_billing.get(supply_voltage) or 0.0)

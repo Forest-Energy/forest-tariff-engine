@@ -133,7 +133,9 @@ list_supply_voltages("eThekwini Industrial TOU")       # ["400V", "6.6kV", ..., 
   eThekwini Industrial Net Billing "ancillary network charge" for the same
   voltage, in R/kVA/month of **installed inverter size**, payable only when the
   site exports. It is not in any rate above: multiply by inverter kVA x 12 and
-  deduct it from export income. 0 for all other tariffs.
+  deduct it from export income. eThekwini Business Scale 1 (v1.35.0, Business
+  Net Billing) has a single value for any voltage (R161.58/kVA/month) and a flat
+  122.60 c/kWh feed-in rate. 0 for all other tariffs.
 
 **What each consumer must do:**
 

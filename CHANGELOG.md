@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.35.0] - 2026-11-30
+
+### Added
+- tariffs: eThekwini Business Net Billing on `eThekwini Business Scale 1`, 2026/27 (effective 2026-07-01). eThekwini offers it only as an addition to Scale 1. Sources (ex VAT): tariff-rates-2026-2027.pdf p13 and the final 2026/2027 tariff tables pp227-228 (they agree). Built by `scripts/add_ethekwini_business_net_billing.py`.
+  - Feed-in energy rate: 122.60 c/kWh, all seasons and periods (`export_c_per_kwh`).
+  - Ancillary network charge: R161.58/kVA/month on the installed inverter/generator size while on net billing (`export_network_charge_r_kva_month`, a single number for any voltage).
+  - Scale 1 import energy (415.47 high / 400.89 low c/kWh) and service charge (R528.16/month) unchanged.
+- engine: `export_network_charge_r_kva_month` may be a single number (any voltage) as well as a per-voltage table; `TariffRates.export_network_charge_kva` resolves both.
+- tests: `TestEThekwiniBusinessNetBilling`.
+
+### Notes
+- **At R161.58/kVA/month (R1 939/kVA/year) the charge is more than the feed-in credit an inverter can earn**: even exporting 1 500 kWh per kVA a year earns about R1 839 at 122.60 c/kWh. Business Net Billing on Scale 1 only adds cost; zero export is cheaper.
+- 2025/26 is not changed (current business embedded generation in the final tables: feed-in 112.62 c/kWh, R145.32/kVA).
+- The Scale 1 voltage rebate (2% off energy above 1 000 V) is still not modelled.
+- All other tariffs unchanged from 1.34.0.
+
 ## [1.34.0] - 2026-11-27
 
 ### Added
