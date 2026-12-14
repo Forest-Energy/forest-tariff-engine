@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.36.0] - 2026-12-14
+
+### Added
+- tariffs: new provider `Bitou Local Municipality` (Plettenberg Bay), 6 business tariffs, 2025/26 (effective 2025-07-01) and 2026/27 (effective 2026-07-01). Built by `scripts/add_bitou_2026.py`.
+  - `Bitou Bulk LV (<500 V)`, `Bitou Bulk HV (500 V to 66 kV)`: flat energy, basic charge, network demand charge (monthly max demand, `demand_r_kva_month`), network access charge (higher of NMD, min 60 kVA, or 12-month max demand, `capacity_r_kva_month`).
+  - `Bitou TOU LV (<500 V)`, `Bitou TOU HV (500 V to 66 kV)`: Megaflex-based, Eskom clock (`tou_schedule` "eskom", high demand June to August). Reactive energy charge in `other_charges`.
+  - `Bitou Commercial Three Phase 100A`, `Bitou Commercial SSEG Three Phase 100A`: flat energy and the 100A basic charge (per-amp rate in `other_charges`). The SSEG tariff has a flat export credit.
+  - 2026/27 values (NERSA approved, c/kWh, R/kVA/m, R/m): TOU LV HD 732.17 / 229.28 / 147.30, LD 317.25 / 209.90 / 161.79, demand R110.95, access R89.06, basic R1 905.36. TOU HV HD 665.31 / 217.82 / 131.54, LD 279.93 / 184.19 / 123.66, demand R120.78, access R96.99. Bulk LV 199.29 c/kWh, demand R403.07, access R101.33. Bulk HV 189.31 c/kWh, demand R382.78, access R96.23. Commercial 3ph 330.39 c/kWh, R7 836.00/m. Commercial SSEG 3ph import 416.57, export 149.78 c/kWh, R7 835.48/m.
+- tests: `TestBitou`.
+
+### Sources
+- 2026/27: NERSA "Capturing of approved tariffs 4 August 2026", sheet Western Cape, "Bitou Municipality - 12.12%" (rows 306-526). All 33 stored values checked against the sheet.
+- 2025/26: Bitou "Annexure D - Final Tariffs 2025-2028", cost of supply schedule, Budget Year 2025-2026 column (pp19, 21-23).
+
+### Notes
+- **The Annexure D 2026/27 column was not used.** The PDF is Bitou's 2025/26 budget annexure; its 2026/27 column is an outer-year projection (+9.90% cost of supply, +3.94% non-cost of supply). NERSA approved +12.12% with rebalanced energy rates. TOU LV HD peak, for example: PDF 699.63 c/kWh, approved 732.17 c/kWh.
+- The PDF carries two parallel schedules (pp3-14 non-cost of supply, pp15-25 cost of supply "subject to approval by NERSA"). The cost of supply schedule was used for 2025/26 because every NERSA 2026/27 basic, demand, access and reactive charge equals it x 1.06 exactly.
+- Source error corrected: the 2025/26 TOU HV Low Demand row is misaligned in the PDF (Peak 111.95 < Standard 207.34). Stored as Peak 207.34, Standard 147.34, Off-Peak 98.93 c/kWh (LV off-peak x 0.95, the 5% LV/HV step the schedule states). NERSA's 2026/27 HV LD rates are exactly 1.35 / 1.25 / 1.25 x these values.
+- Approved 2026/27 TOU LV has low-demand off-peak (161.79) above high-demand off-peak (147.30), unusual but as published. Check against a Bitou TOU bill before relying on off-peak heavy cases.
+- SSEG import energy is 26% above the normal commercial rate in 2026/27 (416.57 vs 330.39 c/kWh). A small commercial client who registers SSEG pays more for every imported kWh.
+- No export credit is published for Bulk or TOU customers (export null). SSEG is credit only, the customer must stay a net consumer over the year, plant under 1 MW.
+- Not modelled: domestic, prepaid, single phase commercial, streetlight and availability tariffs; NMD exceedance penalty.
+- All other providers unchanged from 1.35.0.
+
 ## [1.35.0] - 2026-11-30
 
 ### Added

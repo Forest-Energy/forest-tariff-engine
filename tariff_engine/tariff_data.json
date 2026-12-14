@@ -8736,6 +8736,336 @@
           }
         }
       ]
+    },
+    "Bitou Local Municipality": {
+      "escalation_month": 7,
+      "escalation_day": 1,
+      "versions": [
+        {
+          "effective": "2025-07-01",
+          "tariffs": {
+            "Bitou Bulk LV (<500 V)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 132.854,
+                  "S": 132.854,
+                  "O": 132.854
+                },
+                "LD": {
+                  "P": 132.854,
+                  "S": 132.854,
+                  "O": 132.854
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1797.51,
+              "capacity_r_kva_month": 95.59523,
+              "demand_r_kva_month": 380.26055
+            },
+            "Bitou Bulk HV (500 V to 66 kV)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 126.204,
+                  "S": 126.204,
+                  "O": 126.204
+                },
+                "LD": {
+                  "P": 126.204,
+                  "S": 126.204,
+                  "O": 126.204
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1797.51,
+              "capacity_r_kva_month": 90.77556,
+              "demand_r_kva_month": 361.11182
+            },
+            "Bitou TOU LV (<500 V)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 636.605,
+                  "S": 203.793,
+                  "O": 117.835
+                },
+                "LD": {
+                  "P": 218.253,
+                  "S": 155.072,
+                  "O": 104.136
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1797.51,
+              "capacity_r_kva_month": 84.02,
+              "demand_r_kva_month": 104.67,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 30.867,
+                  "unit": "c/kVArh",
+                  "note": "kVArh above 30% of kWh in peak and standard, high-demand season only"
+                }
+              ]
+            },
+            "Bitou TOU HV (500 V to 66 kV)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 604.773,
+                  "S": 193.599,
+                  "O": 111.946
+                },
+                "LD": {
+                  "P": 207.336,
+                  "S": 147.337,
+                  "O": 98.9292
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1797.51,
+              "capacity_r_kva_month": 91.47,
+              "demand_r_kva_month": 113.94,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 26.931,
+                  "unit": "c/kVArh",
+                  "note": "kVArh above 30% of kWh in peak and standard, high-demand season only"
+                }
+              ]
+            },
+            "Bitou Commercial Three Phase 100A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 287.272,
+                  "S": 287.272,
+                  "O": 287.272
+                },
+                "LD": {
+                  "P": 287.272,
+                  "S": 287.272,
+                  "O": 287.272
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 7391.96,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge per ampere",
+                  "value": 73.91959,
+                  "unit": "R/A/month",
+                  "note": "service_r_month is the 100A breaker; scale for smaller breakers"
+                }
+              ]
+            },
+            "Bitou Commercial SSEG Three Phase 100A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 287.272,
+                  "S": 287.272,
+                  "O": 287.272
+                },
+                "LD": {
+                  "P": 287.272,
+                  "S": 287.272,
+                  "O": 287.272
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 128.729,
+                  "S": 128.729,
+                  "O": 128.729
+                },
+                "LD": {
+                  "P": 128.729,
+                  "S": 128.729,
+                  "O": 128.729
+                }
+              },
+              "service_r_month": 7391.96,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge per ampere",
+                  "value": 73.91959,
+                  "unit": "R/A/month",
+                  "note": "service_r_month is the 100A breaker; scale for smaller breakers"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Bitou Bulk LV (<500 V)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 199.29,
+                  "S": 199.29,
+                  "O": 199.29
+                },
+                "LD": {
+                  "P": 199.29,
+                  "S": 199.29,
+                  "O": 199.29
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1905.36,
+              "capacity_r_kva_month": 101.33,
+              "demand_r_kva_month": 403.07
+            },
+            "Bitou Bulk HV (500 V to 66 kV)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 189.31,
+                  "S": 189.31,
+                  "O": 189.31
+                },
+                "LD": {
+                  "P": 189.31,
+                  "S": 189.31,
+                  "O": 189.31
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1905.36,
+              "capacity_r_kva_month": 96.23,
+              "demand_r_kva_month": 382.78
+            },
+            "Bitou TOU LV (<500 V)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 732.17,
+                  "S": 229.28,
+                  "O": 147.3
+                },
+                "LD": {
+                  "P": 317.25,
+                  "S": 209.9,
+                  "O": 161.79
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1905.36,
+              "capacity_r_kva_month": 89.06,
+              "demand_r_kva_month": 110.95,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 32.72,
+                  "unit": "c/kVArh",
+                  "note": "kVArh above 30% of kWh in peak and standard, high-demand season only"
+                }
+              ]
+            },
+            "Bitou TOU HV (500 V to 66 kV)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 665.31,
+                  "S": 217.82,
+                  "O": 131.54
+                },
+                "LD": {
+                  "P": 279.93,
+                  "S": 184.19,
+                  "O": 123.66
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1905.36,
+              "capacity_r_kva_month": 96.99,
+              "demand_r_kva_month": 120.78,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 31.65,
+                  "unit": "c/kVArh",
+                  "note": "kVArh above 30% of kWh in peak and standard, high-demand season only"
+                }
+              ]
+            },
+            "Bitou Commercial Three Phase 100A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 330.39,
+                  "S": 330.39,
+                  "O": 330.39
+                },
+                "LD": {
+                  "P": 330.39,
+                  "S": 330.39,
+                  "O": 330.39
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 7836.0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge per ampere",
+                  "value": 78.36,
+                  "unit": "R/A/month",
+                  "note": "service_r_month is the 100A breaker; scale for smaller breakers"
+                }
+              ]
+            },
+            "Bitou Commercial SSEG Three Phase 100A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 416.57,
+                  "S": 416.57,
+                  "O": 416.57
+                },
+                "LD": {
+                  "P": 416.57,
+                  "S": 416.57,
+                  "O": 416.57
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 149.78,
+                  "S": 149.78,
+                  "O": 149.78
+                },
+                "LD": {
+                  "P": 149.78,
+                  "S": 149.78,
+                  "O": 149.78
+                }
+              },
+              "service_r_month": 7835.48,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge per ampere",
+                  "value": 78.3548,
+                  "unit": "R/A/month",
+                  "note": "service_r_month is the 100A breaker; scale for smaller breakers"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }
