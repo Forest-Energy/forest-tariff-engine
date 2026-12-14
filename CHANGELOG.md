@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.37.0] - 2026-12-14
+
+### Fixed
+- tariffs: **Hessequa 2026/27 (effective 2026-07-01) held Breede Valley's rates.** Now Hessequa's final 2026/27 tariff list. Built by `scripts/fix_hessequa_2026_final.py`. Changes date-based results from 1 July 2026.
+  - `Hessequa Bulk 71 to 500 kVA`: basic R1 455.65 -> R6 566.09/month, energy 280.48 -> 175.91 c/kWh, demand R350.43 -> R405.12/kVA.
+  - `Hessequa Bulk Greater than 500 kVA`: basic R1 455.65 -> R14 466.46/month, energy 280.48 -> 175.91 c/kWh, demand R319.13 -> R405.12/kVA.
+  - Both: export null -> SSEG buy-back 124.00 c/kWh flat (section 3.7).
+  - Effect: energy savings on Hessequa proposals priced on 1.20.0 to 1.36.0 were overstated by about 59%. Rerun them.
+- tariffs: **City of Ekurhuleni 2026/27 (effective 2026-07-01) moved to the NERSA-aligned Schedule 2 v2026.07.30.** The City re-issued its schedule on 30 July 2026 "based on NERSA's approved tariffs - 23 May 2026" (Council resolution A-ENG BU (06-2026)). The engine held the superseded April schedule (v2026.04.15), which billed Council's own rates. Built by `scripts/fix_coe_2026_nersa_aligned.py`. 83 values change across 12 tariffs. Changes date-based results from 1 July 2026.
+  - `CoE Tariff B Mixed Three Phase`: basic R100.23 -> R82.92, capacity R28.96 -> R27.97/A, energy HD 379.82 -> 423.00, LD 309.49 -> 335.00 c/kWh.
+  - `CoE Tariff C LV (230/400V)`, `... LV Direct from Substation`, `... MV`: basic R3 695.14 / R3 695.14 / R5 645.86 -> R4 338.39 / R4 338.39 / R6 157.36; network access R108.08 / R104.90 / R98.21 -> R93.21 / R91.56 / R89.90; demand R264.01 / R257.85 / R247.63 -> R281.27 / R276.26 / R271.19 (weighted average, see Notes). LV low-season energy 246.81 -> 247.00 c/kWh.
+  - `CoE Tariff D2/D3/D4` (Tariff D LV direct, MV, HV): D2 basic R1 122.16 -> R6 154.69, D3 R3 599.88 -> R6 154.68, D4 R12 887.64 -> R940.51; demand R184.18 / R153.36 / R131.71 -> R151.93 / R149.18 / R138.15; NAC R158.29 / R131.43 / R112.73 -> R91.15 / R89.51 / R82.83; HD peak 780.75 / 772.11 / 766.27 -> 956.48 / 908.69 / 842.22 c/kWh; all other energy rates change.
+  - `CoE Tariff E LV Direct/MV/HV`: basic R3 345.78 / R5 676.25 / R7 533.81 -> R3 901.68 / R6 195.35 / R6 195.35; HD peak 1 163.23 / 1 143.54 / 1 069.02 -> 1 258.86 / 1 236.39 / 1 144.71 c/kWh; all demand, NAC and energy rates change.
+  - `CoE Tariff J MV/HV Close-Coupled`: demand R87.62 -> R92.78, NAC R74.07 -> R63.63, HD peak 760.96 -> 918.72 c/kWh, all energy rates change. Basic unchanged.
+  - `CoE Tariff D1 LV TOU (NAC<1MVA)` (Tariff E 230/400 V): LD off-peak 194.87 -> 194.90 c/kWh only.
+  - Export credits unchanged (C/D/E/J 152.85 / 104.53, B 114.61 c/kWh).
+  - Effect: high-season peak energy rises 7% to 23% on Tariffs D, E and J; low-season peaks barely move. Winter BESS arbitrage value rises.
+- tests: `TestHessequa2026Final`, `TestEkurhuleni2026Aligned`.
+
+### Sources
+- Hessequa: "FINAL ELECTRICITY TARIFFS 2026/2027", Annexure A 2026/2027 Tariffs (Final), 27 May 2026, p6 section 3.3 and p7 section 3.7. Agrees with NERSA's Reasons for Decision for Hessequa and the NERSA "Capturing of approved tariffs 4 August 2026" workbook, Western Cape rows 1540-1548.
+- Ekurhuleni: Schedule 2 of Electricity Tariffs 2026-27, aligned with NERSA rates approved on 23 May 2026, v.26.07.30, signed (scanned; pp10-29). Every value equals the NERSA workbook (Gauteng rows 80-298) to the cent, except the season labels below and the E MV basic, where the City prints one R6 195.35 for MV and HV (NERSA 6 195.344).
+- Both PDFs are filed in the 2026-27 tariffs folder.
+
+### Notes
+- **Ekurhuleni season labels: confirm with the City.** The July schedule prints Tariff B energy as R3.35/kWh under "High Demand Season" and R4.23 under "Low Demand Season" (p10), and Tariff C demand as 267.87 high / 321.46 low (p12, LV). NERSA's workbook has both the other way round, and high season is the dearer season everywhere else in both documents, so NERSA's reading is loaded. If the City confirms its labels, Tariff B energy becomes HD 335.00 / LD 423.00 and the Tariff C demand averages rise by about 9.5%.
+- **Ekurhuleni Tariff C demand is seasonal; the engine holds one demand rate.** `demand_r_kva_month` is the 12-month weighted average (3 x high + 9 x low) / 12. The seasonal rates are in `other_charges` (display only). Monthly demand costs are understated in June to August and overstated in September to May; the annual total is right for a steady demand.
+- **Ekurhuleni D4 basic R940.51** (above 11 kV) is loaded as published by both the City and NERSA, although it is far below the R6 154.69 at the lower voltages. Check a D4 bill before relying on it.
+- Ekurhuleni page 1: Tariff E customers above 230/400 V up to 11 kV are on an "interim billing measure pending legal process". The published E MV rates are loaded.
+- `CoE Tariff D1 LV TOU (NAC<1MVA)` keeps its name so saved designs still resolve; it holds Tariff E at 230/400 V.
+- Hessequa 2025/26 (effective 2025-07-01) is not changed. Its values are 1.24% above the 2025/26 column of the 2026/27 final list (e.g. R6 212.02 vs R6 135.96 basic) and their source is not on file. Past-year results only.
+- All other providers unchanged from 1.36.0.
+
 ## [1.36.0] - 2026-12-14
 
 ### Added

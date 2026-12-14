@@ -4121,14 +4121,14 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 379.82,
-                  "S": 379.82,
-                  "O": 379.82
+                  "P": 423.0,
+                  "S": 423.0,
+                  "O": 423.0
                 },
                 "LD": {
-                  "P": 309.49,
-                  "S": 309.49,
-                  "O": 309.49
+                  "P": 335.0,
+                  "S": 335.0,
+                  "O": 335.0
                 }
               },
               "export_c_per_kwh": {
@@ -4143,8 +4143,8 @@
                   "O": 114.61
                 }
               },
-              "service_r_month": 100.23,
-              "capacity_r_kva_month": 28.96,
+              "service_r_month": 82.92,
+              "capacity_r_kva_month": 27.97,
               "demand_r_kva_month": 0
             },
             "CoE Tariff C LV (230/400V)": {
@@ -4156,9 +4156,9 @@
                   "O": 503.0
                 },
                 "LD": {
-                  "P": 246.81,
-                  "S": 246.81,
-                  "O": 246.81
+                  "P": 247.0,
+                  "S": 247.0,
+                  "O": 247.0
                 }
               },
               "export_c_per_kwh": {
@@ -4173,9 +4173,23 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 3695.14,
-              "capacity_r_kva_month": 108.08,
-              "demand_r_kva_month": 264.01
+              "service_r_month": 4338.39,
+              "capacity_r_kva_month": 93.21,
+              "demand_r_kva_month": 281.27,
+              "other_charges": [
+                {
+                  "label": "Demand charge, high demand season (Jun-Aug)",
+                  "value": 321.46,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 321.46 + 9 x 267.87) / 12 = 281.27. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                },
+                {
+                  "label": "Demand charge, low demand season (Sep-May)",
+                  "value": 267.87,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 321.46 + 9 x 267.87) / 12 = 281.27. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                }
+              ]
             },
             "CoE Tariff C LV Direct from Substation": {
               "type": "municipal_flat",
@@ -4203,9 +4217,23 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 3695.14,
-              "capacity_r_kva_month": 104.9,
-              "demand_r_kva_month": 257.85
+              "service_r_month": 4338.39,
+              "capacity_r_kva_month": 91.56,
+              "demand_r_kva_month": 276.26,
+              "other_charges": [
+                {
+                  "label": "Demand charge, high demand season (Jun-Aug)",
+                  "value": 315.69,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 315.69 + 9 x 263.12) / 12 = 276.26. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                },
+                {
+                  "label": "Demand charge, low demand season (Sep-May)",
+                  "value": 263.12,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 315.69 + 9 x 263.12) / 12 = 276.26. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                }
+              ]
             },
             "CoE Tariff C MV (>230/400V & <=11kV)": {
               "type": "municipal_flat",
@@ -4233,9 +4261,23 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 5645.86,
-              "capacity_r_kva_month": 98.21,
-              "demand_r_kva_month": 247.63
+              "service_r_month": 6157.36,
+              "capacity_r_kva_month": 89.9,
+              "demand_r_kva_month": 271.19,
+              "other_charges": [
+                {
+                  "label": "Demand charge, high demand season (Jun-Aug)",
+                  "value": 309.93,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 309.93 + 9 x 258.28) / 12 = 271.19. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                },
+                {
+                  "label": "Demand charge, low demand season (Sep-May)",
+                  "value": 258.28,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 309.93 + 9 x 258.28) / 12 = 271.19. Season labels follow NERSA; the City's schedule (v2026.07.30 p12) prints them the other way round"
+                }
+              ]
             },
             "CoE Tariff D1 LV TOU (NAC<1MVA)": {
               "type": "municipal_tou",
@@ -4248,7 +4290,7 @@
                 "LD": {
                   "P": 388.18,
                   "S": 255.37,
-                  "O": 194.87
+                  "O": 194.9
                 }
               },
               "export_c_per_kwh": {
@@ -4271,14 +4313,14 @@
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 780.75,
-                  "S": 249.44,
-                  "O": 190.4
+                  "P": 956.48,
+                  "S": 329.73,
+                  "O": 195.89
                 },
                 "LD": {
-                  "P": 366.34,
-                  "S": 237.64,
-                  "O": 190.4
+                  "P": 355.59,
+                  "S": 229.22,
+                  "O": 178.2
                 }
               },
               "export_c_per_kwh": {
@@ -4293,22 +4335,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 1122.16,
-              "capacity_r_kva_month": 158.29,
-              "demand_r_kva_month": 184.18
+              "service_r_month": 6154.69,
+              "capacity_r_kva_month": 91.15,
+              "demand_r_kva_month": 151.93
             },
             "CoE Tariff D3 MV TOU (NAC>=1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 772.11,
-                  "S": 240.79,
-                  "O": 181.76
+                  "P": 908.69,
+                  "S": 319.68,
+                  "O": 192.36
                 },
                 "LD": {
-                  "P": 357.69,
-                  "S": 229.0,
-                  "O": 181.76
+                  "P": 338.03,
+                  "S": 221.7,
+                  "O": 174.8
                 }
               },
               "export_c_per_kwh": {
@@ -4323,22 +4365,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 3599.88,
-              "capacity_r_kva_month": 131.43,
-              "demand_r_kva_month": 153.36
+              "service_r_month": 6154.68,
+              "capacity_r_kva_month": 89.51,
+              "demand_r_kva_month": 149.18
             },
             "CoE Tariff D4 HV TOU (NAC>=1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 766.27,
-                  "S": 234.93,
-                  "O": 175.89
+                  "P": 842.22,
+                  "S": 294.41,
+                  "O": 178.18
                 },
                 "LD": {
-                  "P": 351.83,
-                  "S": 223.12,
-                  "O": 175.89
+                  "P": 312.98,
+                  "S": 205.48,
+                  "O": 161.8
                 }
               },
               "export_c_per_kwh": {
@@ -4353,22 +4395,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 12887.64,
-              "capacity_r_kva_month": 112.73,
-              "demand_r_kva_month": 131.71
+              "service_r_month": 940.51,
+              "capacity_r_kva_month": 82.83,
+              "demand_r_kva_month": 138.15
             },
             "CoE Tariff E LV TOU Direct (NAC<1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 1163.23,
-                  "S": 337.72,
-                  "O": 207.7
+                  "P": 1258.86,
+                  "S": 359.8,
+                  "O": 212.02
                 },
                 "LD": {
-                  "P": 379.71,
-                  "S": 248.74,
-                  "O": 189.11
+                  "P": 383.06,
+                  "S": 251.51,
+                  "O": 188.8
                 }
               },
               "export_c_per_kwh": {
@@ -4383,22 +4425,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 3345.78,
-              "capacity_r_kva_month": 112.25,
-              "demand_r_kva_month": 167.97
+              "service_r_month": 3901.68,
+              "capacity_r_kva_month": 100.74,
+              "demand_r_kva_month": 163.92
             },
             "CoE Tariff E MV TOU (NAC<1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 1143.54,
-                  "S": 331.42,
-                  "O": 202.86
+                  "P": 1236.39,
+                  "S": 354.1,
+                  "O": 208.1
                 },
                 "LD": {
-                  "P": 372.27,
-                  "S": 243.24,
-                  "O": 184.51
+                  "P": 375.91,
+                  "S": 246.78,
+                  "O": 185.19
                 }
               },
               "export_c_per_kwh": {
@@ -4413,22 +4455,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 5676.25,
-              "capacity_r_kva_month": 105.33,
-              "demand_r_kva_month": 159.25
+              "service_r_month": 6195.35,
+              "capacity_r_kva_month": 98.8,
+              "demand_r_kva_month": 160.74
             },
             "CoE Tariff E HV TOU (NAC<1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 1069.02,
-                  "S": 309.16,
-                  "O": 189.36
+                  "P": 1144.71,
+                  "S": 327.72,
+                  "O": 192.73
                 },
                 "LD": {
-                  "P": 348.8,
-                  "S": 227.45,
-                  "O": 172.39
+                  "P": 348.05,
+                  "S": 228.53,
+                  "O": 171.5
                 }
               },
               "export_c_per_kwh": {
@@ -4443,22 +4485,22 @@
                   "O": 104.53
                 }
               },
-              "service_r_month": 7533.81,
-              "capacity_r_kva_month": 95.7,
-              "demand_r_kva_month": 145.45
+              "service_r_month": 6195.35,
+              "capacity_r_kva_month": 91.45,
+              "demand_r_kva_month": 148.89
             },
             "CoE Tariff J MV/HV Close-Coupled (NAC>=1MVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 760.96,
-                  "S": 230.86,
-                  "O": 171.96
+                  "P": 918.72,
+                  "S": 292.09,
+                  "O": 177.04
                 },
                 "LD": {
-                  "P": 347.5,
-                  "S": 219.1,
-                  "O": 171.96
+                  "P": 335.0,
+                  "S": 231.67,
+                  "O": 159.66
                 }
               },
               "export_c_per_kwh": {
@@ -4474,8 +4516,8 @@
                 }
               },
               "service_r_month": 12858.09,
-              "capacity_r_kva_month": 74.07,
-              "demand_r_kva_month": 87.62
+              "capacity_r_kva_month": 63.63,
+              "demand_r_kva_month": 92.78
             }
           }
         }
@@ -6529,39 +6571,61 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 280.48,
-                  "S": 280.48,
-                  "O": 280.48
+                  "P": 175.91,
+                  "S": 175.91,
+                  "O": 175.91
                 },
                 "LD": {
-                  "P": 280.48,
-                  "S": 280.48,
-                  "O": 280.48
+                  "P": 175.91,
+                  "S": 175.91,
+                  "O": 175.91
                 }
               },
-              "export_c_per_kwh": null,
-              "service_r_month": 1455.65,
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 124.0,
+                  "S": 124.0,
+                  "O": 124.0
+                },
+                "LD": {
+                  "P": 124.0,
+                  "S": 124.0,
+                  "O": 124.0
+                }
+              },
+              "service_r_month": 6566.09,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 350.43
+              "demand_r_kva_month": 405.12
             },
             "Hessequa Bulk Greater than 500 kVA": {
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 280.48,
-                  "S": 280.48,
-                  "O": 280.48
+                  "P": 175.91,
+                  "S": 175.91,
+                  "O": 175.91
                 },
                 "LD": {
-                  "P": 280.48,
-                  "S": 280.48,
-                  "O": 280.48
+                  "P": 175.91,
+                  "S": 175.91,
+                  "O": 175.91
                 }
               },
-              "export_c_per_kwh": null,
-              "service_r_month": 1455.65,
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 124.0,
+                  "S": 124.0,
+                  "O": 124.0
+                },
+                "LD": {
+                  "P": 124.0,
+                  "S": 124.0,
+                  "O": 124.0
+                }
+              },
+              "service_r_month": 14466.46,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 319.13
+              "demand_r_kva_month": 405.12
             }
           }
         }
