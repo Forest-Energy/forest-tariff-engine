@@ -1097,3 +1097,84 @@ class TestBitou:
     def test_latest_is_2026(self):
         r = get_tariff_rates("Bitou TOU LV (<500 V)")
         assert r.hd_peak == pytest.approx(7.3217) and r.demand_charge_kva == pytest.approx(110.95)
+
+
+# ============================================================================
+# 1.37.0 - Hessequa final list and Ekurhuleni NERSA-aligned schedule (2026/27)
+# ============================================================================
+
+class TestHessequa2026Final:
+    """Hessequa 2026/27 = final tariff list 27 May 2026 (= NERSA), not Breede Valley's rates."""
+
+    # name: (basic R/month, demand R/kVA/month)
+    RATES = {
+        "Hessequa Bulk 71 to 500 kVA": (6566.09, 405.12),
+        "Hessequa Bulk Greater than 500 kVA": (14466.46, 405.12),
+    }
+
+    @pytest.mark.parametrize("name", sorted(RATES))
+    def test_rates(self, name):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        basic, demand = self.RATES[name]
+        r = get_tariff_rates_for_date(name, dt.date(2026, 9, 1))
+        imp = (r.hd_peak, r.hd_standard, r.hd_off_peak, r.ld_peak, r.ld_standard, r.ld_off_peak)
+        exp = (r.export_hd_peak, r.export_hd_standard, r.export_hd_off_peak,
+               r.export_ld_peak, r.export_ld_standard, r.export_ld_off_peak)
+        assert imp == pytest.approx((1.7591,) * 6, abs=1e-6)
+        assert exp == pytest.approx((1.24,) * 6, abs=1e-6)
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+        assert (r.demand_charge_kva, r.capacity_charge_kva) == pytest.approx((demand, 0.0))
+
+    def test_2025_unchanged(self):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        r = get_tariff_rates_for_date("Hessequa Bulk 71 to 500 kVA", dt.date(2026, 3, 1))
+        assert r.hd_peak == pytest.approx(1.6643) and r.export_hd_peak is None
+
+
+class TestEkurhuleni2026Aligned:
+    """CoE 2026/27 = Schedule 2 v2026.07.30 (aligned with NERSA's 23 May 2026 approval)."""
+
+    # name: (basic, demand, NAC, (HD P, S, O), (LD P, S, O)) in R/month, R/kVA and c/kWh
+    RATES = {
+        "CoE Tariff B Mixed Three Phase": (82.92, 0.0, 27.97, (423.00,) * 3, (335.00,) * 3),
+        "CoE Tariff C LV (230/400V)": (4338.39, 281.27, 93.21, (503.00,) * 3, (247.00,) * 3),
+        "CoE Tariff C LV Direct from Substation": (4338.39, 276.26, 91.56, (493.44,) * 3, (240.01,) * 3),
+        "CoE Tariff C MV (>230/400V & <=11kV)": (6157.36, 271.19, 89.90, (485.33,) * 3, (234.59,) * 3),
+        "CoE Tariff D1 LV TOU (NAC<1MVA)": (3345.78, 172.38, 115.40, (1184.71, 346.37, 214.05), (388.18, 255.37, 194.90)),
+        "CoE Tariff D2 LV TOU Direct (NAC>=1MVA)": (6154.69, 151.93, 91.15, (956.48, 329.73, 195.89), (355.59, 229.22, 178.20)),
+        "CoE Tariff D3 MV TOU (NAC>=1MVA)": (6154.68, 149.18, 89.51, (908.69, 319.68, 192.36), (338.03, 221.70, 174.80)),
+        "CoE Tariff D4 HV TOU (NAC>=1MVA)": (940.51, 138.15, 82.83, (842.22, 294.41, 178.18), (312.98, 205.48, 161.80)),
+        "CoE Tariff E LV TOU Direct (NAC<1MVA)": (3901.68, 163.92, 100.74, (1258.86, 359.80, 212.02), (383.06, 251.51, 188.80)),
+        "CoE Tariff E MV TOU (NAC<1MVA)": (6195.35, 160.74, 98.80, (1236.39, 354.10, 208.10), (375.91, 246.78, 185.19)),
+        "CoE Tariff E HV TOU (NAC<1MVA)": (6195.35, 148.89, 91.45, (1144.71, 327.72, 192.73), (348.05, 228.53, 171.50)),
+        "CoE Tariff J MV/HV Close-Coupled (NAC>=1MVA)": (12858.09, 92.78, 63.63, (918.72, 292.09, 177.04), (335.00, 231.67, 159.66)),
+    }
+
+    @pytest.mark.parametrize("name", sorted(RATES))
+    def test_rates(self, name):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        basic, demand, nac, hd, ld = self.RATES[name]
+        r = get_tariff_rates_for_date(name, dt.date(2026, 9, 1))
+        assert (r.hd_peak, r.hd_standard, r.hd_off_peak) == pytest.approx(tuple(v / 100 for v in hd), abs=1e-6)
+        assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx(tuple(v / 100 for v in ld), abs=1e-6)
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+        assert (r.demand_charge_kva, r.capacity_charge_kva) == pytest.approx((demand, nac))
+
+    @pytest.mark.parametrize("name", sorted(RATES))
+    def test_export_credits_unchanged(self, name):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        r = get_tariff_rates_for_date(name, dt.date(2026, 9, 1))
+        hd, ld = (1.1461, 1.1461) if "Tariff B" in name else (1.5285, 1.0453)
+        assert (r.export_hd_peak, r.export_ld_off_peak) == pytest.approx((hd, ld), abs=1e-6)
+
+    def test_tariff_c_demand_is_weighted_average(self):
+        from tariff_engine.rates import _get_raw_tariff_data
+        prov = _get_raw_tariff_data()["providers"]["City of Ekurhuleni"]
+        t = next(v for v in prov["versions"] if v["effective"] == "2026-07-01")["tariffs"]["CoE Tariff C LV (230/400V)"]
+        high, low = (c["value"] for c in t["other_charges"])
+        assert (high, low) == (321.46, 267.87)
+        assert t["demand_r_kva_month"] == pytest.approx((3 * high + 9 * low) / 12, abs=0.005)
