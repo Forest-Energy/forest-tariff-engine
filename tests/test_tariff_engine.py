@@ -1030,3 +1030,70 @@ class TestEThekwiniBusinessNetBilling:
         from tariff_engine import get_tariff_rates_for_date
         t = get_tariff_rates_for_date(self.NAME, _dt.date(2025, 8, 1))
         assert t.export_hd_peak is None and t.export_network_charge_kva == 0.0
+
+
+# Bitou 2026/27: NERSA "Capturing of approved tariffs 4 August 2026", Western Cape,
+# "Bitou Municipality - 12.12%". 2025/26: Annexure D Final Tariffs 2025-2028, cost of
+# supply schedule, Budget Year 2025-2026 column (pp19-23). R/kWh, R/kVA/m, R/m.
+# name: {effective: (HD P/S/O, LD P/S/O, basic, network demand, network access)}
+BITOU = {
+    "Bitou TOU LV (<500 V)": {
+        "2025": ((6.36605, 2.03793, 1.17835), (2.18253, 1.55072, 1.04136), 1797.51, 104.67, 84.02),
+        "2026": ((7.3217, 2.2928, 1.4730), (3.1725, 2.0990, 1.6179), 1905.36, 110.95, 89.06)},
+    "Bitou TOU HV (500 V to 66 kV)": {
+        "2025": ((6.04773, 1.93599, 1.11946), (2.07336, 1.47337, 0.989292), 1797.51, 113.94, 91.47),
+        "2026": ((6.6531, 2.1782, 1.3154), (2.7993, 1.8419, 1.2366), 1905.36, 120.78, 96.99)},
+    "Bitou Bulk LV (<500 V)": {
+        "2025": ((1.32854,) * 3, (1.32854,) * 3, 1797.51, 380.26055, 95.59523),
+        "2026": ((1.9929,) * 3, (1.9929,) * 3, 1905.36, 403.07, 101.33)},
+    "Bitou Bulk HV (500 V to 66 kV)": {
+        "2025": ((1.26204,) * 3, (1.26204,) * 3, 1797.51, 361.11182, 90.77556),
+        "2026": ((1.8931,) * 3, (1.8931,) * 3, 1905.36, 382.78, 96.23)},
+    "Bitou Commercial Three Phase 100A": {
+        "2025": ((2.87272,) * 3, (2.87272,) * 3, 7391.96, 0, 0),
+        "2026": ((3.3039,) * 3, (3.3039,) * 3, 7836.00, 0, 0)},
+    "Bitou Commercial SSEG Three Phase 100A": {
+        "2025": ((2.87272,) * 3, (2.87272,) * 3, 7391.96, 0, 0),
+        "2026": ((4.1657,) * 3, (4.1657,) * 3, 7835.48, 0, 0)},
+}
+BITOU_EXPORT = {"2025": 1.28729, "2026": 1.4978}  # Commercial SSEG three phase only
+
+
+class TestBitou:
+    DATES = {"2025": (2026, 3, 1), "2026": (2026, 9, 1)}
+
+    def test_listed_with_two_versions(self):
+        from tariff_engine.rates import _get_raw_tariff_data
+        assert set(BITOU) <= set(list_tariffs())
+        prov = _get_raw_tariff_data()["providers"]["Bitou Local Municipality"]
+        assert [v["effective"] for v in prov["versions"]] == ["2025-07-01", "2026-07-01"]
+        assert all(set(v["tariffs"]) == set(BITOU) for v in prov["versions"])
+
+    @pytest.mark.parametrize("name,year", [(n, y) for n in sorted(BITOU) for y in ("2025", "2026")])
+    def test_rates(self, name, year):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        hd, ld, basic, demand, access = BITOU[name][year]
+        r = get_tariff_rates_for_date(name, dt.date(*self.DATES[year]))
+        assert (r.hd_peak, r.hd_standard, r.hd_off_peak) == pytest.approx(hd, abs=1e-6)
+        assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx(ld, abs=1e-6)
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+        assert (r.demand_charge_kva, r.capacity_charge_kva) == pytest.approx((demand, access))
+        assert r.tou_schedule == "eskom" and r.supply_voltage is None
+
+    @pytest.mark.parametrize("year", ["2025", "2026"])
+    def test_export_only_on_sseg(self, year):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        for name in BITOU:
+            r = get_tariff_rates_for_date(name, dt.date(*self.DATES[year]))
+            if "SSEG" in name:
+                exp = (r.export_hd_peak, r.export_hd_standard, r.export_hd_off_peak,
+                       r.export_ld_peak, r.export_ld_standard, r.export_ld_off_peak)
+                assert exp == pytest.approx((BITOU_EXPORT[year],) * 6, abs=1e-6)
+            else:
+                assert r.export_hd_peak is None and r.export_ld_peak is None
+
+    def test_latest_is_2026(self):
+        r = get_tariff_rates("Bitou TOU LV (<500 V)")
+        assert r.hd_peak == pytest.approx(7.3217) and r.demand_charge_kva == pytest.approx(110.95)
