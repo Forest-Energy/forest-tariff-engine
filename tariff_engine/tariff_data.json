@@ -2233,28 +2233,28 @@
             },
             "capacity_r_kva_month": {
               "<=300km": {
-                "<500V": 42.66,
-                ">=500V<66kV": 39.13,
-                ">=66kV<=132kV": 14.16,
-                ">132kV": 0.0
+                "<500V": 59.51,
+                ">=500V<66kV": 62.55,
+                ">=66kV<=132kV": 44.7,
+                ">132kV": 39.51
               },
               ">300-600km": {
-                "<500V": 42.66,
-                ">=500V<66kV": 39.13,
-                ">=66kV<=132kV": 14.16,
-                ">132kV": 0.0
+                "<500V": 59.63,
+                ">=500V<66kV": 62.66,
+                ">=66kV<=132kV": 44.81,
+                ">132kV": 39.7
               },
               ">600-900km": {
-                "<500V": 42.66,
-                ">=500V<66kV": 39.13,
-                ">=66kV<=132kV": 14.16,
-                ">132kV": 0.0
+                "<500V": 59.75,
+                ">=500V<66kV": 62.77,
+                ">=66kV<=132kV": 44.91,
+                ">132kV": 39.86
               },
               ">900km": {
-                "<500V": 42.66,
-                ">=500V<66kV": 39.13,
-                ">=66kV<=132kV": 14.16,
-                ">132kV": 0.0
+                "<500V": 59.87,
+                ">=500V<66kV": 62.87,
+                ">=66kV<=132kV": 45.0,
+                ">132kV": 40.04
               }
             },
             "confirmed_base_import_c_per_kwh": {
@@ -2282,8 +2282,79 @@
                 "O": 121.65
               }
             },
-            "service_charge_pa": 5453.1,
-            "demand_charge_kva": 0.0
+            "service_charge_pa": 78807.15,
+            "demand_charge_kva": {
+              "<500V": 52.65,
+              ">=500V<66kV": 26.29,
+              ">=66kV<=132kV": 10.36,
+              ">132kV": 0.0
+            },
+            "generation_capacity_r_kva_month": {
+              "<=300km": {
+                "<500V": 5.29,
+                ">=500V<66kV": 12.27,
+                ">=66kV<=132kV": 9.28,
+                ">132kV": 10.65
+              },
+              ">300-600km": {
+                "<500V": 5.29,
+                ">=500V<66kV": 12.27,
+                ">=66kV<=132kV": 9.28,
+                ">132kV": 10.65
+              },
+              ">600-900km": {
+                "<500V": 5.29,
+                ">=500V<66kV": 12.27,
+                ">=66kV<=132kV": 9.28,
+                ">132kV": 10.65
+              },
+              ">900km": {
+                "<500V": 5.29,
+                ">=500V<66kV": 12.27,
+                ">=66kV<=132kV": 9.28,
+                ">132kV": 10.65
+              }
+            },
+            "network_capacity_r_kva_month": {
+              "<=300km": {
+                "<500V": 54.22,
+                ">=500V<66kV": 50.28,
+                ">=66kV<=132kV": 35.42,
+                ">132kV": 28.86
+              },
+              ">300-600km": {
+                "<500V": 54.34,
+                ">=500V<66kV": 50.39,
+                ">=66kV<=132kV": 35.53,
+                ">132kV": 29.05
+              },
+              ">600-900km": {
+                "<500V": 54.46,
+                ">=500V<66kV": 50.5,
+                ">=66kV<=132kV": 35.63,
+                ">132kV": 29.21
+              },
+              ">900km": {
+                "<500V": 54.58,
+                ">=500V<66kV": 50.6,
+                ">=66kV<=132kV": 35.72,
+                ">132kV": 29.39
+              }
+            },
+            "service_charge_tiers": {
+              "_note": "Service + admin charge by customer category, R/POD/day ex VAT. Megaflex has only the > 1 MVA category (one open bracket) and key customers.",
+              "nmd_brackets": [
+                {
+                  "max_kva": null,
+                  "service_r_per_pod_per_day": 215.91,
+                  "admin_r_per_pod_per_day": 21.07
+                }
+              ],
+              "key_customer": {
+                "service_r_per_pod_per_day": 1216.44,
+                "admin_r_per_pod_per_day": 21.07
+              }
+            }
           },
           "Eskom Ruraflex": {
             "zones": [
@@ -5144,6 +5215,106 @@
               "demand_r_kva_month": 77.63
             }
           }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Mbombela Lion (Bulk LV <=400V)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 267.71,
+                  "S": 267.71,
+                  "O": 267.71
+                },
+                "LD": {
+                  "P": 267.71,
+                  "S": 267.71,
+                  "O": 267.71
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 4392.8,
+              "capacity_r_kva_month": 183.36,
+              "demand_r_kva_month": 164.56
+            },
+            "Mbombela Cheetah (Bulk HT >400V)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 259.77,
+                  "S": 259.77,
+                  "O": 259.77
+                },
+                "LD": {
+                  "P": 259.77,
+                  "S": 259.77,
+                  "O": 259.77
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 6138.07,
+              "capacity_r_kva_month": 183.48,
+              "demand_r_kva_month": 157.68
+            },
+            "Mbombela Nyala LT (TOU LV <=400V)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 981.48,
+                  "S": 391.54,
+                  "O": 226.99
+                },
+                "LD": {
+                  "P": 419.26,
+                  "S": 298.25,
+                  "O": 200.76
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 4485.69,
+              "capacity_r_kva_month": 115.7,
+              "demand_r_kva_month": 132.86
+            },
+            "Mbombela Nyala HT (TOU HT >400V)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 938.54,
+                  "S": 372.07,
+                  "O": 215.78
+                },
+                "LD": {
+                  "P": 398.3,
+                  "S": 283.45,
+                  "O": 190.8
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 6269.98,
+              "capacity_r_kva_month": 112.65,
+              "demand_r_kva_month": 124.23
+            },
+            "Mbombela Warthog (Very Large TOU MV)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 904.49,
+                  "S": 290.08,
+                  "O": 168.04
+                },
+                "LD": {
+                  "P": 310.62,
+                  "S": 220.98,
+                  "O": 148.6
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 346065.27,
+              "capacity_r_kva_month": 67.97,
+              "demand_r_kva_month": 85.63
+            }
+          }
         }
       ]
     },
@@ -5211,7 +5382,7 @@
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 186.39
             },
-            "Midvaal Miniflex TOU (200Ã¢â‚¬â€œ5000 kVA)": {
+            "Midvaal Miniflex TOU (200-5000 kVA)": {
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
@@ -5223,6 +5394,87 @@
                   "P": 519.42,
                   "S": 261.4,
                   "O": 164.29
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            }
+          }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Midvaal Non-Domestic LV (>=100 kVA)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 345.07,
+                  "S": 345.07,
+                  "O": 345.07
+                },
+                "LD": {
+                  "P": 345.07,
+                  "S": 345.07,
+                  "O": 345.07
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 311.97
+            },
+            "Midvaal Non-Domestic MV (>=100 kVA)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 347.51,
+                  "S": 347.51,
+                  "O": 347.51
+                },
+                "LD": {
+                  "P": 347.51,
+                  "S": 347.51,
+                  "O": 347.51
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 305.2
+            },
+            "Midvaal Megaflex TOU (>=1 MW)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 783.03,
+                  "S": 324.23,
+                  "O": 196.24
+                },
+                "LD": {
+                  "P": 519.05,
+                  "S": 232.91,
+                  "O": 183.34
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 205.03
+            },
+            "Midvaal Miniflex TOU (200-5000 kVA)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 1158.97,
+                  "S": 388.63,
+                  "O": 208.1
+                },
+                "LD": {
+                  "P": 571.37,
+                  "S": 287.55,
+                  "O": 180.72
                 }
               },
               "export_c_per_kwh": null,
@@ -5600,6 +5852,167 @@
               "demand_r_kva_month": 83.48
             }
           }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Rustenburg TOU MV 11kV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 1058.98,
+                  "S": 308.99,
+                  "O": 184.39
+                },
+                "LD": {
+                  "P": 338.87,
+                  "S": 229.23,
+                  "O": 166.98
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 21926.83,
+              "capacity_r_kva_month": 79.72,
+              "demand_r_kva_month": 103.41,
+              "other_charges": [
+                {
+                  "label": "Legacy charge",
+                  "value": 0.23,
+                  "unit": "R/kWh",
+                  "note": "Printed rounded in the tariff book; not used in calculations"
+                },
+                {
+                  "label": "Generation capacity charge",
+                  "value": 7.04,
+                  "unit": "R/kVA/month",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Reactive energy charge, high season",
+                  "value": 51.1,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            },
+            "Rustenburg TOU HV 33kV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 952.5,
+                  "S": 275.42,
+                  "O": 160.67
+                },
+                "LD": {
+                  "P": 302.95,
+                  "S": 204.28,
+                  "O": 143.46
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 19738.55,
+              "capacity_r_kva_month": 68.85,
+              "demand_r_kva_month": 90.65,
+              "other_charges": [
+                {
+                  "label": "Legacy charge",
+                  "value": 0.2453,
+                  "unit": "R/kWh",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Generation capacity charge",
+                  "value": 8.4,
+                  "unit": "R/kVA/month",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Reactive energy charge, high season",
+                  "value": 47.05,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            },
+            "Rustenburg Bulk LV 400V": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 380.65,
+                  "S": 380.65,
+                  "O": 380.65
+                },
+                "LD": {
+                  "P": 236.19,
+                  "S": 236.19,
+                  "O": 236.19
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 6084.84,
+              "capacity_r_kva_month": 370.81,
+              "demand_r_kva_month": 92.71,
+              "other_charges": [
+                {
+                  "label": "Legacy charge, Voltaire and Waterkloof",
+                  "value": 0.2282,
+                  "unit": "R/kWh",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Legacy charge, Kroondal and Industries",
+                  "value": 0.2458,
+                  "unit": "R/kWh",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Generation capacity charge",
+                  "value": 7.04,
+                  "unit": "R/kVA/month",
+                  "note": "R8.40 in some supply areas; not used in calculations"
+                }
+              ]
+            },
+            "Rustenburg Bulk MV 11kV": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 359.48,
+                  "S": 359.48,
+                  "O": 359.48
+                },
+                "LD": {
+                  "P": 228.67,
+                  "S": 228.67,
+                  "O": 228.67
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 5384.48,
+              "capacity_r_kva_month": 366.3,
+              "demand_r_kva_month": 91.0,
+              "other_charges": [
+                {
+                  "label": "Legacy charge, Voltaire and Waterkloof",
+                  "value": 0.2282,
+                  "unit": "R/kWh",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Legacy charge, Kroondal and Industries",
+                  "value": 0.2458,
+                  "unit": "R/kWh",
+                  "note": "Not used in calculations"
+                },
+                {
+                  "label": "Generation capacity charge",
+                  "value": 7.04,
+                  "unit": "R/kVA/month",
+                  "note": "R8.40 in some supply areas; not used in calculations"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -5818,12 +6231,12 @@
                 "HD": {
                   "P": 616.24,
                   "S": 171.86,
-                  "O": 122.51
+                  "O": 111.75
                 },
                 "LD": {
-                  "P": 269.63,
-                  "S": 162.0,
-                  "O": 122.51
+                  "P": 223.88,
+                  "S": 150.0,
+                  "O": 99.5
                 }
               },
               "service_r_month": 6461.86,
@@ -5849,12 +6262,12 @@
                 "HD": {
                   "P": 616.24,
                   "S": 171.86,
-                  "O": 122.51
+                  "O": 111.75
                 },
                 "LD": {
-                  "P": 269.63,
-                  "S": 162.0,
-                  "O": 122.51
+                  "P": 223.88,
+                  "S": 150.0,
+                  "O": 99.5
                 }
               },
               "service_r_month": 12231.43,
@@ -5883,9 +6296,9 @@
                   "O": 122.51
                 },
                 "LD": {
-                  "P": 269.63,
-                  "S": 162.0,
-                  "O": 122.51
+                  "P": 221.1,
+                  "S": 150.0,
+                  "O": 96.8
                 }
               },
               "service_r_month": 3381.53,
@@ -6115,9 +6528,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 4895.0,
+              "service_r_month": 4895.04,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             },
             "Saldanha Bay Bulk LV 71 to 500 kVA": {
               "type": "municipal_flat",
@@ -6145,9 +6558,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 4895.0,
+              "service_r_month": 4895.04,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             },
             "Saldanha Bay Bulk LV 501 to 630 kVA": {
               "type": "municipal_flat",
@@ -6175,9 +6588,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 36816.0,
+              "service_r_month": 36816.06,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             },
             "Saldanha Bay Bulk MV 71 to 500 kVA": {
               "type": "municipal_flat",
@@ -6205,9 +6618,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 4895.0,
+              "service_r_month": 4895.04,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             },
             "Saldanha Bay Bulk MV 501 to 1000 kVA": {
               "type": "municipal_flat",
@@ -6235,9 +6648,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 46510.0,
+              "service_r_month": 46510.02,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             },
             "Saldanha Bay Bulk MV Above 1000 kVA": {
               "type": "municipal_flat",
@@ -6265,9 +6678,9 @@
                   "O": 114.0
                 }
               },
-              "service_r_month": 72030.0,
+              "service_r_month": 72029.58,
               "capacity_r_kva_month": 0,
-              "demand_r_kva_month": 533.0
+              "demand_r_kva_month": 533.09
             }
           }
         }
@@ -6427,7 +6840,7 @@
                   "O": 171.45
                 },
                 "LD": {
-                  "P": 320.95,
+                  "P": 320.94,
                   "S": 202.12,
                   "O": 143.13
                 }
@@ -6442,17 +6855,17 @@
               "energy_c_per_kwh": {
                 "HD": {
                   "P": 780.37,
-                  "S": 285.03,
+                  "S": 285.04,
                   "O": 151.92
                 },
                 "LD": {
-                  "P": 298.94,
-                  "S": 184.66,
+                  "P": 298.93,
+                  "S": 184.65,
                   "O": 130.67
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 4701.93,
+              "service_r_month": 4701.94,
               "capacity_r_kva_month": 0.0,
               "demand_r_kva_month": 389.57
             },
@@ -6465,7 +6878,7 @@
                   "O": 144.58
                 },
                 "LD": {
-                  "P": 285.03,
+                  "P": 285.04,
                   "S": 175.11,
                   "O": 124.83
                 }
@@ -6473,7 +6886,7 @@
               "export_c_per_kwh": null,
               "service_r_month": 3934.95,
               "capacity_r_kva_month": 0.0,
-              "demand_r_kva_month": 258.9
+              "demand_r_kva_month": 258.91
             },
             "Tshwane LV Demand (Legacy)": {
               "type": "municipal_flat",
@@ -6511,7 +6924,7 @@
               "export_c_per_kwh": null,
               "service_r_month": 4665.28,
               "capacity_r_kva_month": 0.0,
-              "demand_r_kva_month": 381.02
+              "demand_r_kva_month": 381.01
             }
           }
         }
@@ -7112,13 +7525,13 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 1272.73,
+              "service_r_month": 1237.7,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0,
               "other_charges": [
                 {
                   "label": "Basic charge, vacant stand",
-                  "value": 1269.59,
+                  "value": 1234.65,
                   "unit": "R/month",
                   "note": "Charged on a vacant stand with no supply; not used in calculations"
                 }
@@ -7139,7 +7552,7 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 1272.73,
+              "service_r_month": 1237.7,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0
             },
@@ -7158,13 +7571,13 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 2737.57,
+              "service_r_month": 2662.22,
               "capacity_r_kva_month": 247.47,
               "demand_r_kva_month": 285.34,
               "other_charges": [
                 {
                   "label": "Basic charge, vacant stand",
-                  "value": 1269.59,
+                  "value": 1234.65,
                   "unit": "R/month",
                   "note": "Charged on a vacant stand with no supply; not used in calculations"
                 }
@@ -7185,7 +7598,7 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 2737.57,
+              "service_r_month": 2662.22,
               "capacity_r_kva_month": 67.01,
               "demand_r_kva_month": 89.62
             },
@@ -7204,13 +7617,13 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 5376.89,
+              "service_r_month": 5228.91,
               "capacity_r_kva_month": 229.96,
               "demand_r_kva_month": 259.33,
               "other_charges": [
                 {
                   "label": "Basic charge, vacant stand",
-                  "value": 1269.59,
+                  "value": 1234.65,
                   "unit": "R/month",
                   "note": "Charged on a vacant stand with no supply; not used in calculations"
                 }
@@ -7231,7 +7644,7 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 5376.89,
+              "service_r_month": 5228.91,
               "capacity_r_kva_month": 67.59,
               "demand_r_kva_month": 89.06
             }
@@ -7345,6 +7758,137 @@
               "demand_r_kva_month": 168.11
             }
           }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Buffalo City Scale 3A LV Large Power": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 211.6,
+                  "S": 211.6,
+                  "O": 211.6
+                },
+                "LD": {
+                  "P": 211.6,
+                  "S": 211.6,
+                  "O": 211.6
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 5767.8,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 443.5
+            },
+            "Buffalo City Scale 3B MV Large Power": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 165.9,
+                  "S": 165.9,
+                  "O": 165.9
+                },
+                "LD": {
+                  "P": 165.9,
+                  "S": 165.9,
+                  "O": 165.9
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 20991.4,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 418.7
+            },
+            "Buffalo City Scale 4A TOU LV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 435.9,
+                  "S": 370.8,
+                  "O": 347.3
+                },
+                "LD": {
+                  "P": 348.8,
+                  "S": 312.5,
+                  "O": 241.6
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 300.0,
+                  "S": 190.0,
+                  "O": 190.0
+                },
+                "LD": {
+                  "P": 190.0,
+                  "S": 190.0,
+                  "O": 190.0
+                }
+              },
+              "service_r_month": 4437.1,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 211.45,
+              "other_charges": [
+                {
+                  "label": "Demand charge, high demand season (Jun-Aug)",
+                  "value": 227.5,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 227.50 + 9 x 206.10) / 12 = 211.45"
+                },
+                {
+                  "label": "Demand charge, low demand season (Sep-May)",
+                  "value": 206.1,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 227.50 + 9 x 206.10) / 12 = 211.45"
+                }
+              ]
+            },
+            "Buffalo City Scale 4C TOU MV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 541.1,
+                  "S": 189.6,
+                  "O": 121.6
+                },
+                "LD": {
+                  "P": 298.3,
+                  "S": 175.6,
+                  "O": 120.6
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 300.0,
+                  "S": 190.0,
+                  "O": 190.0
+                },
+                "LD": {
+                  "P": 190.0,
+                  "S": 190.0,
+                  "O": 190.0
+                }
+              },
+              "service_r_month": 8993.0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 285.57,
+              "other_charges": [
+                {
+                  "label": "Demand charge, high demand season (Jun-Aug)",
+                  "value": 539.3,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 539.30 + 9 x 201.00) / 12 = 285.57"
+                },
+                {
+                  "label": "Demand charge, low demand season (Sep-May)",
+                  "value": 201.0,
+                  "unit": "R/kVA/month",
+                  "note": "Seasonal demand charge. demand_r_kva_month holds the 12-month weighted average (3 x 539.30 + 9 x 201.00) / 12 = 285.57"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -7433,6 +7977,90 @@
               "service_r_month": 6982.57,
               "capacity_r_kva_month": 101.44,
               "demand_r_kva_month": 226.78
+            }
+          }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Msunduzi Scale C LV Large Power": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 211.93,
+                  "S": 211.93,
+                  "O": 211.93
+                },
+                "LD": {
+                  "P": 211.93,
+                  "S": 211.93,
+                  "O": 211.93
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1243.93,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 477.95
+            },
+            "Msunduzi Scale T2 TOU LV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 799.53,
+                  "S": 288.35,
+                  "O": 186.78
+                },
+                "LD": {
+                  "P": 305.39,
+                  "S": 228.81,
+                  "O": 170.58
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 83.46,
+                  "S": 83.46,
+                  "O": 83.46
+                },
+                "LD": {
+                  "P": 83.46,
+                  "S": 83.46,
+                  "O": 83.46
+                }
+              },
+              "service_r_month": 1158.32,
+              "capacity_r_kva_month": 99.39,
+              "demand_r_kva_month": 222.21
+            },
+            "Msunduzi Scale T1 TOU MV": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 761.44,
+                  "S": 274.61,
+                  "O": 177.9
+                },
+                "LD": {
+                  "P": 290.81,
+                  "S": 219.82,
+                  "O": 162.5
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 83.46,
+                  "S": 83.46,
+                  "O": 83.46
+                },
+                "LD": {
+                  "P": 83.46,
+                  "S": 83.46,
+                  "O": 83.46
+                }
+              },
+              "service_r_month": 6219.57,
+              "capacity_r_kva_month": 90.36,
+              "demand_r_kva_month": 202.0
             }
           }
         }
@@ -7876,6 +8504,281 @@
               "demand_r_kva_month": 0
             }
           }
+        },
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Ephraim Mogale Commercial/Industrial Conventional Three Phase 80A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 286.0,
+                  "S": 286.0,
+                  "O": 286.0
+                },
+                "LD": {
+                  "P": 286.0,
+                  "S": 286.0,
+                  "O": 286.0
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 2908.51,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Ephraim Mogale Commercial/Industrial Conventional Three Phase 150A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 286.0,
+                  "S": 286.0,
+                  "O": 286.0
+                },
+                "LD": {
+                  "P": 286.0,
+                  "S": 286.0,
+                  "O": 286.0
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 5459.7,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Ephraim Mogale Bulk Commercial 150A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 204.99,
+                  "S": 204.99,
+                  "O": 204.99
+                },
+                "LD": {
+                  "P": 204.99,
+                  "S": 204.99,
+                  "O": 204.99
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 10789.68,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 313.4
+            },
+            "Ephraim Mogale Industrial Bulk 150A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 202.02,
+                  "S": 202.02,
+                  "O": 202.02
+                },
+                "LD": {
+                  "P": 202.02,
+                  "S": 202.02,
+                  "O": 202.02
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 10628.21,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 305.45
+            },
+            "Ephraim Mogale Agriculture Three Phase 80A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 231.3,
+                  "S": 231.3,
+                  "O": 231.3
+                },
+                "LD": {
+                  "P": 231.3,
+                  "S": 231.3,
+                  "O": 231.3
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 2316.04,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0.0
+            },
+            "Ephraim Mogale Agriculture Three Phase 150A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 231.3,
+                  "S": 231.3,
+                  "O": 231.3
+                },
+                "LD": {
+                  "P": 231.3,
+                  "S": 231.3,
+                  "O": 231.3
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 4964.4,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0.0
+            },
+            "Ephraim Mogale Agriculture Bulk": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 202.05,
+                  "S": 202.05,
+                  "O": 202.05
+                },
+                "LD": {
+                  "P": 202.05,
+                  "S": 202.05,
+                  "O": 202.05
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 10369.51,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 276.15
+            },
+            "Ephraim Mogale Church/Schools/Charitable Three Phase 80A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 297.4,
+                  "S": 297.4,
+                  "O": 297.4
+                },
+                "LD": {
+                  "P": 297.4,
+                  "S": 297.4,
+                  "O": 297.4
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 808.85,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Ephraim Mogale Church/Schools/Charitable Single 80A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 273.04,
+                  "S": 273.04,
+                  "O": 273.04
+                },
+                "LD": {
+                  "P": 273.04,
+                  "S": 273.04,
+                  "O": 273.04
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                },
+                "LD": {
+                  "P": 202.52,
+                  "S": 202.52,
+                  "O": 202.52
+                }
+              },
+              "service_r_month": 405.59,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            }
+          }
         }
       ]
     },
@@ -8232,7 +9135,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 1542.52,
               "capacity_r_kva_month": 80.5896,
               "demand_r_kva_month": 219.1237,
               "other_charges": [
@@ -8282,7 +9185,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 2680.4158,
               "capacity_r_kva_month": 80.5896,
               "demand_r_kva_month": 172.7022,
               "other_charges": [
@@ -8332,7 +9235,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 4425.5131,
               "capacity_r_kva_month": 76.69,
               "demand_r_kva_month": 148.3419,
               "other_charges": [
@@ -8382,7 +9285,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 1286.9718,
               "capacity_r_kva_month": 98.406,
               "demand_r_kva_month": 206.9077,
               "other_charges": [
@@ -8426,7 +9329,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 2520.7001,
               "capacity_r_kva_month": 98.406,
               "demand_r_kva_month": 206.9077,
               "other_charges": [
@@ -8470,7 +9373,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 3159.568,
               "capacity_r_kva_month": 75.9969,
               "demand_r_kva_month": 160.4861,
               "other_charges": [
@@ -8514,7 +9417,7 @@
                   "O": 114.58
                 }
               },
-              "service_r_month": 0,
+              "service_r_month": 367.38,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0,
               "other_charges": [
@@ -8523,6 +9426,12 @@
                   "value": 4.5098,
                   "unit": "R/Amp/phase/month",
                   "note": "Shown for reference, not used in calculations"
+                },
+                {
+                  "label": "Basic charge, domestic customers",
+                  "value": 97.87,
+                  "unit": "R/month",
+                  "note": "Domestic customers on this tariff pay this instead of the R367.38 commercial basic charge used in calculations"
                 }
               ]
             },
@@ -8541,7 +9450,7 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 0,
+              "service_r_month": 367.3788,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0,
               "other_charges": [
@@ -8580,7 +9489,7 @@
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 0,
+              "service_r_month": 332.2376,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0,
               "other_charges": [
@@ -8596,14 +9505,14 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 296.28,
-                  "S": 296.28,
-                  "O": 296.28
+                  "P": 289.43,
+                  "S": 289.43,
+                  "O": 289.43
                 },
                 "LD": {
-                  "P": 296.28,
-                  "S": 296.28,
-                  "O": 296.28
+                  "P": 289.43,
+                  "S": 289.43,
+                  "O": 289.43
                 }
               },
               "export_c_per_kwh": null,
@@ -8613,15 +9522,15 @@
               "other_charges": [
                 {
                   "label": "Block 1 (0-350 kWh)",
-                  "value": 2.9628,
+                  "value": 2.8943,
                   "unit": "R/kWh",
-                  "note": "Calculations use Block 1 for all kWh"
+                  "note": "Calculations use Block 1 for all kWh. Council applied 5.5%, below the 8% NERSA approved"
                 },
                 {
                   "label": "Block 2 (>350 kWh)",
-                  "value": 3.7465,
+                  "value": 3.6598,
                   "unit": "R/kWh",
-                  "note": "Shown for reference, not used in calculations"
+                  "note": "Shown for reference, not used in calculations. Council applied 5.5%, below the 8% NERSA approved"
                 }
               ]
             },
@@ -8629,38 +9538,38 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 276.42,
-                  "S": 276.42,
-                  "O": 276.42
+                  "P": 270.02,
+                  "S": 270.02,
+                  "O": 270.02
                 },
                 "LD": {
-                  "P": 276.42,
-                  "S": 276.42,
-                  "O": 276.42
+                  "P": 270.02,
+                  "S": 270.02,
+                  "O": 270.02
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 0,
+              "service_r_month": 95.6013,
               "capacity_r_kva_month": 0,
               "demand_r_kva_month": 0,
               "other_charges": [
                 {
                   "label": "Capacity charge",
-                  "value": 4.5099,
+                  "value": 4.4054,
                   "unit": "R/Amp/phase/month",
                   "note": "Shown for reference, not used in calculations"
                 },
                 {
                   "label": "Block 1 (0-350 kWh)",
-                  "value": 2.7642,
+                  "value": 2.7002,
                   "unit": "R/kWh",
-                  "note": "Calculations use Block 1 for all kWh"
+                  "note": "Calculations use Block 1 for all kWh. Council applied 5.5%, below the 8% NERSA approved"
                 },
                 {
                   "label": "Block 2 (>350 kWh)",
-                  "value": 3.1302,
+                  "value": 3.0577,
                   "unit": "R/kWh",
-                  "note": "Shown for reference, not used in calculations"
+                  "note": "Shown for reference, not used in calculations. Council applied 5.5%, below the 8% NERSA approved"
                 }
               ]
             },
@@ -8668,14 +9577,14 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 277.77,
-                  "S": 277.77,
-                  "O": 277.77
+                  "P": 271.33,
+                  "S": 271.33,
+                  "O": 271.33
                 },
                 "LD": {
-                  "P": 277.77,
-                  "S": 277.77,
-                  "O": 277.77
+                  "P": 271.33,
+                  "S": 271.33,
+                  "O": 271.33
                 }
               },
               "export_c_per_kwh": null,
@@ -8685,21 +9594,21 @@
               "other_charges": [
                 {
                   "label": "Block 1 (0-50 kWh)",
-                  "value": 2.7777,
+                  "value": 2.7133,
                   "unit": "R/kWh",
-                  "note": "Calculations use Block 1 for all kWh"
+                  "note": "Calculations use Block 1 for all kWh. Council applied 5.5%, below the 8% NERSA approved"
                 },
                 {
                   "label": "Block 2 (51-350 kWh)",
-                  "value": 2.7777,
+                  "value": 2.7133,
                   "unit": "R/kWh",
-                  "note": "Shown for reference, not used in calculations"
+                  "note": "Shown for reference, not used in calculations. Council applied 5.5%, below the 8% NERSA approved"
                 },
                 {
                   "label": "Block 3 (>350 kWh)",
-                  "value": 3.8757,
+                  "value": 3.786,
                   "unit": "R/kWh",
-                  "note": "Shown for reference, not used in calculations"
+                  "note": "Shown for reference, not used in calculations. Council applied 5.5%, below the 8% NERSA approved"
                 }
               ]
             },
@@ -8746,24 +9655,24 @@
               "tou_schedule": "jbmarks-2026",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 927.01,
-                  "S": 351.1,
-                  "O": 206.29
+                  "P": 910.6,
+                  "S": 344.89,
+                  "O": 202.64
                 },
                 "LD": {
-                  "P": 374.72,
-                  "S": 243.28,
-                  "O": 179.52
+                  "P": 368.09,
+                  "S": 238.97,
+                  "O": 176.35
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 868.15,
-              "capacity_r_kva_month": 97.73,
-              "demand_r_kva_month": 149.04,
+              "service_r_month": 852.78,
+              "capacity_r_kva_month": 96.0,
+              "demand_r_kva_month": 146.4,
               "other_charges": [
                 {
                   "label": "Fixed charge, Automated Meter Reading (AMR)",
-                  "value": 4083.54,
+                  "value": 4011.26,
                   "unit": "R/month",
                   "note": "Shown for reference; calculations use the Normal Read fixed charge"
                 }
@@ -8774,24 +9683,24 @@
               "tou_schedule": "jbmarks-2026",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 879.65,
-                  "S": 336.82,
-                  "O": 194.42
+                  "P": 864.08,
+                  "S": 330.86,
+                  "O": 190.98
                 },
                 "LD": {
-                  "P": 352.35,
-                  "S": 222.02,
-                  "O": 171.79
+                  "P": 346.11,
+                  "S": 218.09,
+                  "O": 168.75
                 }
               },
               "export_c_per_kwh": null,
-              "service_r_month": 869.77,
-              "capacity_r_kva_month": 93.33,
-              "demand_r_kva_month": 146.48,
+              "service_r_month": 854.38,
+              "capacity_r_kva_month": 91.67,
+              "demand_r_kva_month": 143.89,
               "other_charges": [
                 {
                   "label": "Fixed charge, Automated Meter Reading (AMR)",
-                  "value": 4083.54,
+                  "value": 4011.26,
                   "unit": "R/month",
                   "note": "Shown for reference; calculations use the Normal Read fixed charge"
                 }
@@ -9124,6 +10033,813 @@
                   "value": 78.3548,
                   "unit": "R/A/month",
                   "note": "service_r_month is the 100A breaker; scale for smaller breakers"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "George": {
+      "escalation_month": 7,
+      "escalation_day": 1,
+      "versions": [
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "George 2.B General Consumers Three Phase 100A": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 362.8,
+                  "S": 362.8,
+                  "O": 362.8
+                },
+                "LD": {
+                  "P": 362.8,
+                  "S": 362.8,
+                  "O": 362.8
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 3588.8,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge",
+                  "value": 105.8,
+                  "unit": "R/month",
+                  "note": "Before the per-ampere capacity charge"
+                },
+                {
+                  "label": "Capacity charge per ampere per phase",
+                  "value": 11.61,
+                  "unit": "R/A/phase/month",
+                  "note": "service_r_month includes this for a 100 A three phase breaker; rescale for other breakers"
+                }
+              ]
+            },
+            "George 2.C Commercial Flex TOU Three Phase 100A": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 791.68,
+                  "S": 295.81,
+                  "O": 197.32
+                },
+                "LD": {
+                  "P": 328.53,
+                  "S": 233.74,
+                  "O": 157.26
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                },
+                "LD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                }
+              },
+              "service_r_month": 3913.92,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Basic charge",
+                  "value": 430.92,
+                  "unit": "R/month",
+                  "note": "Before the per-ampere capacity charge"
+                },
+                {
+                  "label": "Capacity charge per ampere per phase",
+                  "value": 11.61,
+                  "unit": "R/A/phase/month",
+                  "note": "service_r_month includes this for a 100 A three phase breaker; rescale for other breakers"
+                }
+              ]
+            },
+            "George 3.1 Bulk TOU LV (400/230 V)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 806.37,
+                  "S": 305.89,
+                  "O": 206.32
+                },
+                "LD": {
+                  "P": 322.57,
+                  "S": 249.53,
+                  "O": 190.62
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                },
+                "LD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                }
+              },
+              "service_r_month": 895.23,
+              "capacity_r_kva_month": 97.77,
+              "demand_r_kva_month": 205.28,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 32.63,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            },
+            "George 3.B Bulk TOU MV (11 kV)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 702.89,
+                  "S": 281.4,
+                  "O": 192.4
+                },
+                "LD": {
+                  "P": 288.65,
+                  "S": 221.43,
+                  "O": 178.6
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                },
+                "LD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                }
+              },
+              "service_r_month": 4398.55,
+              "capacity_r_kva_month": 102.11,
+              "demand_r_kva_month": 148.81,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 32.63,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            },
+            "George 3.C Bulk TOU MV at HV/MV Substation": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 702.89,
+                  "S": 265.53,
+                  "O": 180.45
+                },
+                "LD": {
+                  "P": 272.89,
+                  "S": 208.75,
+                  "O": 167.25
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                },
+                "LD": {
+                  "P": 103.0,
+                  "S": 103.0,
+                  "O": 103.0
+                }
+              },
+              "service_r_month": 7551.73,
+              "capacity_r_kva_month": 85.82,
+              "demand_r_kva_month": 118.81,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 32.63,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Breede Valley": {
+      "escalation_month": 7,
+      "escalation_day": 1,
+      "versions": [
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Breede Valley SPU2 Conventional Three Phase (100 A)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 368.84,
+                  "S": 368.84,
+                  "O": 368.84
+                },
+                "LD": {
+                  "P": 368.84,
+                  "S": 368.84,
+                  "O": 368.84
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 978.26,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Breede Valley SPU3 Three Phase (NMD 100 kVA, 400 V)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 340.97,
+                  "S": 340.97,
+                  "O": 340.97
+                },
+                "LD": {
+                  "P": 340.97,
+                  "S": 340.97,
+                  "O": 340.97
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 0,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 52.17
+            },
+            "Breede Valley SPU4 Three Phase (NMD >70 kVA, restricted classes)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 315.87,
+                  "S": 315.87,
+                  "O": 315.87
+                },
+                "LD": {
+                  "P": 315.87,
+                  "S": 315.87,
+                  "O": 315.87
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 835.43,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 82.96
+            },
+            "Breede Valley LPU1 LV 400 V (NMD >100 kVA)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 280.48,
+                  "S": 280.48,
+                  "O": 280.48
+                },
+                "LD": {
+                  "P": 280.48,
+                  "S": 280.48,
+                  "O": 280.48
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 1455.65,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 350.43
+            },
+            "Breede Valley LPU1 MV 11 kV (NMD >100 kVA)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 280.48,
+                  "S": 280.48,
+                  "O": 280.48
+                },
+                "LD": {
+                  "P": 280.48,
+                  "S": 280.48,
+                  "O": 280.48
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 1455.65,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 319.13
+            },
+            "Breede Valley LPU2 TOU MV 11 kV (NMD >1 MVA)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 1030.6,
+                  "S": 307.84,
+                  "O": 172.8
+                },
+                "LD": {
+                  "P": 330.53,
+                  "S": 231.32,
+                  "O": 151.27
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                },
+                "LD": {
+                  "P": 97.69,
+                  "S": 97.69,
+                  "O": 97.69
+                }
+              },
+              "service_r_month": 24597.96,
+              "capacity_r_kva_month": 76.52,
+              "demand_r_kva_month": 96.52,
+              "tou_schedule": "stellenbosch-2025",
+              "other_charges": [
+                {
+                  "label": "Service charge per day",
+                  "value": 808.7,
+                  "unit": "R/day",
+                  "note": "Printed per day; service_r_month = x 365 / 12"
+                },
+                {
+                  "label": "Reactive energy charge",
+                  "value": 43.81,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Steve Tshwete": {
+      "escalation_month": 7,
+      "escalation_day": 1,
+      "versions": [
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Steve Tshwete Business Single Phase (up to 80 A)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 273.89,
+                  "S": 273.89,
+                  "O": 273.89
+                },
+                "LD": {
+                  "P": 273.89,
+                  "S": 273.89,
+                  "O": 273.89
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 42.18,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Steve Tshwete Business Three Phase (up to 80 A)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 273.89,
+                  "S": 273.89,
+                  "O": 273.89
+                },
+                "LD": {
+                  "P": 273.89,
+                  "S": 273.89,
+                  "O": 273.89
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 126.59,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Steve Tshwete Bulk LV TOU (>80 A)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 891.24,
+                  "S": 340.93,
+                  "O": 182.21
+                },
+                "LD": {
+                  "P": 423.97,
+                  "S": 259.61,
+                  "O": 181.67
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 4911.93,
+              "capacity_r_kva_month": 61.84,
+              "demand_r_kva_month": 117.7,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 56.39,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            },
+            "Steve Tshwete Bulk MV TOU (11 kV)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 769.89,
+                  "S": 317.47,
+                  "O": 169.85
+                },
+                "LD": {
+                  "P": 350.53,
+                  "S": 216.33,
+                  "O": 150.44
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 8195.34,
+              "capacity_r_kva_month": 59.25,
+              "demand_r_kva_month": 112.14,
+              "other_charges": [
+                {
+                  "label": "Reactive energy charge",
+                  "value": 53.73,
+                  "unit": "c/kVArh",
+                  "note": "Not used in calculations"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Swartland": {
+      "escalation_month": 7,
+      "escalation_day": 1,
+      "versions": [
+        {
+          "effective": "2026-07-01",
+          "tariffs": {
+            "Swartland Tariff 2 Commercial <20 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1112.27,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Swartland Tariff 2 Commercial 20-40 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 1463.04,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Swartland Tariff 2 Commercial 40-50 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 2670.17,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0
+            },
+            "Swartland Tariff 3 Bulk Maximum Demand": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 144.4,
+                  "S": 144.4,
+                  "O": 144.4
+                },
+                "LD": {
+                  "P": 144.4,
+                  "S": 144.4,
+                  "O": 144.4
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 3023.03,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 581.57
+            },
+            "Swartland Tariff 10 Bulk TOU": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 763.88,
+                  "S": 231.39,
+                  "O": 125.63
+                },
+                "LD": {
+                  "P": 249.18,
+                  "S": 171.46,
+                  "O": 108.74
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 3023.03,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 390.06
+            },
+            "Swartland Tariff 14 Commercial Net Metering <20 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                },
+                "LD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                }
+              },
+              "service_r_month": 1153.56,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "SSEG net metering basic charge",
+                  "value": 41.29,
+                  "unit": "R/month",
+                  "note": "Included in service_r_month"
+                }
+              ]
+            },
+            "Swartland Tariff 14 Commercial Net Metering 20-40 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                },
+                "LD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                }
+              },
+              "service_r_month": 1504.33,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "SSEG net metering basic charge",
+                  "value": 41.29,
+                  "unit": "R/month",
+                  "note": "Included in service_r_month"
+                }
+              ]
+            },
+            "Swartland Tariff 14 Commercial Net Metering 40-50 kVA": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                },
+                "LD": {
+                  "P": 367.99,
+                  "S": 367.99,
+                  "O": 367.99
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                },
+                "LD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                }
+              },
+              "service_r_month": 2711.46,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "SSEG net metering basic charge",
+                  "value": 41.29,
+                  "unit": "R/month",
+                  "note": "Included in service_r_month"
+                }
+              ]
+            },
+            "Swartland Tariff 13 Industrial Net Metering": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 144.4,
+                  "S": 144.4,
+                  "O": 144.4
+                },
+                "LD": {
+                  "P": 144.4,
+                  "S": 144.4,
+                  "O": 144.4
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                },
+                "LD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                }
+              },
+              "service_r_month": 3064.32,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 581.57,
+              "other_charges": [
+                {
+                  "label": "SSEG net metering basic charge",
+                  "value": 41.29,
+                  "unit": "R/month",
+                  "note": "Included in service_r_month"
+                }
+              ]
+            },
+            "Swartland Tariff 15 Bulk TOU Net Metering (<1 MVA)": {
+              "type": "municipal_tou",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 763.88,
+                  "S": 231.39,
+                  "O": 125.63
+                },
+                "LD": {
+                  "P": 249.18,
+                  "S": 171.46,
+                  "O": 108.74
+                }
+              },
+              "export_c_per_kwh": {
+                "HD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                },
+                "LD": {
+                  "P": 107.05,
+                  "S": 107.05,
+                  "O": 107.05
+                }
+              },
+              "service_r_month": 3064.32,
+              "capacity_r_kva_month": 0,
+              "demand_r_kva_month": 390.06,
+              "other_charges": [
+                {
+                  "label": "SSEG net metering basic charge",
+                  "value": 41.29,
+                  "unit": "R/month",
+                  "note": "Included in service_r_month"
                 }
               ]
             }

@@ -341,24 +341,26 @@ class TestNelsonMandelaBay2026:
         assert old.service_charge_pa == pytest.approx(1739.37 * 12, abs=0.01)
 
 
-# Sol Plaatje 2026/27, NERSA decision Table 6 pp24-31, approved column (R/kWh, R/kVA/m).
+# Sol Plaatje 2026/27, NERSA decision Table 6 pp24-31, approved column (R/kWh, R/kVA/m);
+# basic charges R/month (1.38.0, NERSA workbook and the Council tariff list).
+# name: (HD P/S/O, LD P/S/O, demand, capacity, basic)
 SOL_PLAATJE_TOU = {
-    "Sol Plaatje Bulk Consumer TOU LV <200 kVA": ((7.8961, 2.9463, 2.1472), (3.2234, 2.3935, 1.9742), 219.1237, 80.5896),
-    "Sol Plaatje Bulk Consumer TOU LV 200-500 kVA": ((7.9506, 2.9803, 2.2833), (3.2172, 2.4629, 2.0488), 172.7022, 80.5896),
-    "Sol Plaatje Bulk Consumer TOU MV": ((7.9276, 2.9081, 2.2547), (3.1328, 2.4267, 1.9732), 148.3419, 76.6900),
-    "Sol Plaatje TOU NPO/NGO/Schools LV <200 kVA": ((7.1673, 2.8759, 1.9995), (3.0721, 2.3565, 1.8399), 206.9077, 98.4060),
-    "Sol Plaatje TOU NPO/NGO/Schools LV 200-500 kVA": ((7.2154, 2.9222, 2.0282), (3.1494, 2.4069, 1.8803), 206.9077, 98.4060),
-    "Sol Plaatje TOU NPO/NGO/Schools MV": ((7.2348, 2.9750, 2.0986), (3.2269, 2.4573, 1.9326), 160.4861, 75.9969),
-    "Sol Plaatje Small Consumer TOU <70 kVA": ((9.7509, 2.9537, 1.6039), (3.1809, 2.1891, 1.3883), 0, 0),
+    "Sol Plaatje Bulk Consumer TOU LV <200 kVA": ((7.8961, 2.9463, 2.1472), (3.2234, 2.3935, 1.9742), 219.1237, 80.5896, 1542.52),
+    "Sol Plaatje Bulk Consumer TOU LV 200-500 kVA": ((7.9506, 2.9803, 2.2833), (3.2172, 2.4629, 2.0488), 172.7022, 80.5896, 2680.4158),
+    "Sol Plaatje Bulk Consumer TOU MV": ((7.9276, 2.9081, 2.2547), (3.1328, 2.4267, 1.9732), 148.3419, 76.6900, 4425.5131),
+    "Sol Plaatje TOU NPO/NGO/Schools LV <200 kVA": ((7.1673, 2.8759, 1.9995), (3.0721, 2.3565, 1.8399), 206.9077, 98.4060, 1286.9718),
+    "Sol Plaatje TOU NPO/NGO/Schools LV 200-500 kVA": ((7.2154, 2.9222, 2.0282), (3.1494, 2.4069, 1.8803), 206.9077, 98.4060, 2520.7001),
+    "Sol Plaatje TOU NPO/NGO/Schools MV": ((7.2348, 2.9750, 2.0986), (3.2269, 2.4573, 1.9326), 160.4861, 75.9969, 3159.568),
+    "Sol Plaatje Small Consumer TOU <70 kVA": ((9.7509, 2.9537, 1.6039), (3.1809, 2.1891, 1.3883), 0, 0, 367.38),
 }
 
 SOL_PLAATJE_FLAT = {
-    # name: (winter/HD, summer/LD, service R/month)
-    "Sol Plaatje Business Small Power": (3.3619, 3.1323, 0),
-    "Sol Plaatje Public Benefit and Schools": (3.4732, 3.2533, 0),
-    "Sol Plaatje Domestic Kimlite 20A": (2.9628, 2.9628, 0),
-    "Sol Plaatje Domestic Kimlite >20A": (2.7642, 2.7642, 0),
-    "Sol Plaatje Domestic Kim Power Indigent Prepaid 20A": (2.7777, 2.7777, 0),
+    # name: (winter/HD, summer/LD, service R/month). Domestic: Council's 5.5%, not NERSA's 8%.
+    "Sol Plaatje Business Small Power": (3.3619, 3.1323, 367.3788),
+    "Sol Plaatje Public Benefit and Schools": (3.4732, 3.2533, 332.2376),
+    "Sol Plaatje Domestic Kimlite 20A": (2.8943, 2.8943, 0),
+    "Sol Plaatje Domestic Kimlite >20A": (2.7002, 2.7002, 95.6013),
+    "Sol Plaatje Domestic Kim Power Indigent Prepaid 20A": (2.7133, 2.7133, 0),
     "Sol Plaatje Streetlights": (0.8576, 0.8576, 106.1506),
 }
 
@@ -366,13 +368,13 @@ SOL_PLAATJE_FLAT = {
 class TestSolPlaatje2026:
     @pytest.mark.parametrize("name", sorted(SOL_PLAATJE_TOU))
     def test_tou_rates(self, name):
-        hd, ld, demand, capacity = SOL_PLAATJE_TOU[name]
+        hd, ld, demand, capacity, basic = SOL_PLAATJE_TOU[name]
         r = get_tariff_rates(name)
         assert (r.hd_peak, r.hd_standard, r.hd_off_peak) == pytest.approx(hd, abs=1e-6)
         assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx(ld, abs=1e-6)
         assert r.demand_charge_kva == pytest.approx(demand)
         assert r.capacity_charge_kva == pytest.approx(capacity)
-        assert r.service_charge_pa == 0
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
         assert r.tou_schedule == "eskom"
         # SSEG export credits
         assert (r.export_hd_peak, r.export_hd_standard, r.export_hd_off_peak) == pytest.approx((5.7268, 1.6039, 1.1458), abs=1e-6)
@@ -396,12 +398,13 @@ class TestSolPlaatje2026:
         assert "Sol Plaatje Availability Charge" not in names
 
 
-# JB Marks 2026/27 Tariff D, Schedule of Tariffs pp12-15, bold values (R/kWh, R/kVA/m, R/m).
+# JB Marks 2026/27 Tariff D, NERSA approved values (1.38.0; the Schedule of Tariffs bold values
+# were about 1.8% above NERSA). R/kWh, R/kVA/m, R/m.
 # name: (HD P/S/O, LD P/S/O, demand, NAC, fixed Normal Read)
 JBM_LV, JBM_MV = "JB Marks Tariff D LV (230/400 V)", "JB Marks Tariff D MV (>400 V to 11 kV)"
 JB_MARKS_D = {
-    JBM_LV: ((9.2701, 3.5110, 2.0629), (3.7472, 2.4328, 1.7952), 149.04, 97.73, 868.15),
-    JBM_MV: ((8.7965, 3.3682, 1.9442), (3.5235, 2.2202, 1.7179), 146.48, 93.33, 869.77),
+    JBM_LV: ((9.1060, 3.4489, 2.0264), (3.6809, 2.3897, 1.7635), 146.40, 96.00, 852.78),
+    JBM_MV: ((8.6408, 3.3086, 1.9098), (3.4611, 2.1809, 1.6875), 143.89, 91.67, 854.38),
 }
 
 
@@ -427,16 +430,16 @@ class TestJBMarks2026:
         from tariff_engine import get_tariff_rates_for_date
         assert get_tou_period(9, 12, 1, False, "jbmarks-2026")[0] == "LO"
         for r in (get_tariff_rates_for_date(JBM_LV, dt.date(2026, 9, 1)), get_tariff_rates(JBM_LV)):
-            assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx((3.7472, 2.4328, 1.7952))
-            assert r.demand_charge_kva == pytest.approx(149.04)
+            assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx((3.6809, 2.3897, 1.7635))
+            assert r.demand_charge_kva == pytest.approx(146.40)
 
     def test_mv_high_demand(self):  # AC3
         import datetime as dt
         from tariff_engine import get_tariff_rates_for_date
         assert get_tou_period(7, 12, 1, False, "jbmarks-2026")[0] == "HI"
         r = get_tariff_rates_for_date(JBM_MV, dt.date(2026, 7, 15))
-        assert (r.hd_peak, r.hd_standard, r.hd_off_peak) == pytest.approx((8.7965, 3.3682, 1.9442))
-        assert r.capacity_charge_kva == pytest.approx(93.33)
+        assert (r.hd_peak, r.hd_standard, r.hd_off_peak) == pytest.approx((8.6408, 3.3086, 1.9098))
+        assert r.capacity_charge_kva == pytest.approx(91.67)
 
     def test_tou_schedule(self):  # AC4 (06:30 is the 06:00 hour)
         S = "jbmarks-2026"
@@ -463,12 +466,12 @@ NEWCASTLE = {
         "Newcastle Scale 5T Large Business MV TOU": ((5.1130, 2.1794, 1.0590), (2.9609, 1.8842, 0.9777), 4932.93, 81.71, 62.01),
     },
     "2026/27": {
-        "Newcastle Scale 3 Small Business LV": ((2.9760,) * 3, (2.9760,) * 3, 1272.73, 0, 0),
-        "Newcastle Scale 3T Small Business LV TOU": ((5.6711, 2.4182, 1.1739), (3.2845, 2.0901, 1.0830), 1272.73, 0, 0),
-        "Newcastle Scale 4S Medium Business LV": ((1.6135,) * 3, (1.6135,) * 3, 2737.57, 285.34, 247.47),
-        "Newcastle Scale 4T Medium Business TOU Demand": ((6.3561, 3.2235, 1.8181), (5.3775, 2.4189, 1.5056), 2737.57, 89.62, 67.01),
-        "Newcastle Scale 5S Large Business MV": ((1.6135,) * 3, (1.6135,) * 3, 5376.89, 259.33, 229.96),
-        "Newcastle Scale 5T Large Business MV TOU": ((5.5732, 2.3755, 1.1543), (3.2274, 2.0538, 1.0657), 5376.89, 89.06, 67.59),
+        "Newcastle Scale 3 Small Business LV": ((2.9760,) * 3, (2.9760,) * 3, 1237.70, 0, 0),
+        "Newcastle Scale 3T Small Business LV TOU": ((5.6711, 2.4182, 1.1739), (3.2845, 2.0901, 1.0830), 1237.70, 0, 0),
+        "Newcastle Scale 4S Medium Business LV": ((1.6135,) * 3, (1.6135,) * 3, 2662.22, 285.34, 247.47),
+        "Newcastle Scale 4T Medium Business TOU Demand": ((6.3561, 3.2235, 1.8181), (5.3775, 2.4189, 1.5056), 2662.22, 89.62, 67.01),
+        "Newcastle Scale 5S Large Business MV": ((1.6135,) * 3, (1.6135,) * 3, 5228.91, 259.33, 229.96),
+        "Newcastle Scale 5T Large Business MV TOU": ((5.5732, 2.3755, 1.1543), (3.2274, 2.0538, 1.0657), 5228.91, 89.06, 67.59),
     },
 }
 NEWCASTLE_DATES = {
@@ -513,7 +516,7 @@ class TestNewcastle2026:
         assert (r.ld_peak, r.ld_standard, r.ld_off_peak) == pytest.approx(ld, abs=1e-6)
         assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
 
-    @pytest.mark.parametrize("effective,vacant", [("2025-07-01", 1164.76), ("2026-07-01", 1269.59)])
+    @pytest.mark.parametrize("effective,vacant", [("2025-07-01", 1164.76), ("2026-07-01", 1234.65)])
     def test_vacant_stand_basic_charge(self, effective, vacant):
         # Vacant-stand basic charge is display-only on the Standard tariffs, never a tariff.
         tariffs = _newcastle_version(effective)["tariffs"]
@@ -760,7 +763,8 @@ class TestCapacitySplit:
     def test_unsplit_tariff_falls_back_to_network(self):
         # A tariff without a generation/network split: generation is 0 and the
         # whole capacity charge is reported as network.
-        t = get_tariff_rates("Eskom Megaflex")
+        t = get_tariff_rates("Rustenburg TOU MV 11kV")
+        assert t.capacity_charge_kva > 0
         assert t.generation_capacity_charge_kva == 0.0
         assert math.isclose(t.network_capacity_charge_kva, t.capacity_charge_kva, rel_tol=1e-9)
 
@@ -1178,3 +1182,190 @@ class TestEkurhuleni2026Aligned:
         high, low = (c["value"] for c in t["other_charges"])
         assert (high, low) == (321.46, 267.87)
         assert t["demand_r_kva_month"] == pytest.approx((3 * high + 9 * low) / 12, abs=0.005)
+
+
+# ============================================================================
+# 1.38.0 - 2026/27 reconciliation: corrections, Megaflex, six new versions,
+# four new providers
+# ============================================================================
+
+def _r26(name, **kw):
+    import datetime as dt
+    from tariff_engine import get_tariff_rates_for_date
+    return get_tariff_rates_for_date(name, dt.date(2026, 9, 1), **kw)
+
+
+def _cells(r):
+    return (r.hd_peak, r.hd_standard, r.hd_off_peak, r.ld_peak, r.ld_standard, r.ld_off_peak)
+
+
+def _export(r):
+    return (r.export_hd_peak, r.export_hd_standard, r.export_hd_off_peak,
+            r.export_ld_peak, r.export_ld_standard, r.export_ld_off_peak)
+
+
+def _c(hd, ld=None):
+    """c/kWh triples -> six R/kWh cells."""
+    hd = hd if isinstance(hd, tuple) else (hd,) * 3
+    ld = hd if ld is None else (ld if isinstance(ld, tuple) else (ld,) * 3)
+    return tuple(v / 100 for v in hd + ld)
+
+
+class TestEskomMegaflex2026:
+    """Megaflex 2026/27 (Eskom tariff workbook 1 April 2026, sheet Megaflex NLA), >900 km."""
+
+    # voltage: (capacity, generation, network, network demand)
+    RATES = {
+        "<500V": (59.87, 5.29, 54.58, 52.65),
+        ">=500V<66kV": (62.87, 12.27, 50.60, 26.29),
+        ">=66kV<=132kV": (45.00, 9.28, 35.72, 10.36),
+        ">132kV": (40.04, 10.65, 29.39, 0.0),
+    }
+
+    @pytest.mark.parametrize("voltage", sorted(RATES))
+    def test_capacity_split_and_demand(self, voltage):
+        cap, gen, net, demand = self.RATES[voltage]
+        r = _r26("Eskom Megaflex", zone=">900km", voltage=voltage)
+        assert (r.capacity_charge_kva, r.generation_capacity_charge_kva, r.network_capacity_charge_kva) == \
+            pytest.approx((cap, gen, net))
+        assert r.demand_charge_kva == pytest.approx(demand)
+
+    def test_service_and_admin(self):
+        r = _r26("Eskom Megaflex", zone=">900km", voltage="<500V", nmd_kva=2000)
+        assert (r.service_charge_pa, r.admin_charge_pa) == pytest.approx((215.91 * 365, 21.07 * 365), abs=0.01)
+        k = _r26("Eskom Megaflex", zone="<=300km", voltage=">132kV", key_customer=True)
+        assert k.service_charge_pa == pytest.approx(1216.44 * 365, abs=0.01)
+        # Transmission 17.77 + Ulv subsidy 11.09 at >132 kV, <=300 km
+        assert k.network_capacity_charge_kva == pytest.approx(28.86)
+
+    def test_other_tariffs_keep_scalar_demand(self):
+        assert _r26("Eskom Miniflex").demand_charge_kva == 0.0
+
+
+class TestTariffAliases:
+    OLD = "Midvaal Miniflex TOU (200" + "".join(map(chr, (0xC3, 0xA2, 0xE2, 0x201A, 0xAC, 0xE2, 0x20AC, 0x153))) + "5000 kVA)"
+    NEW = "Midvaal Miniflex TOU (200-5000 kVA)"
+
+    def test_renamed_and_old_name_resolves(self):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        names = list_tariffs()
+        assert self.NEW in names and self.OLD not in names
+        assert _cells(_r26(self.OLD)) == _cells(_r26(self.NEW))
+        old25 = get_tariff_rates_for_date(self.OLD, dt.date(2026, 3, 1))
+        assert old25.hd_peak == pytest.approx(10.5361)
+
+
+class TestRecon2026Corrections:
+    def test_stellenbosch_export(self):
+        for name, ld_off in (("Stellenbosch TOU LV", 99.50), ("Stellenbosch TOU MV", 99.50),
+                             ("Stellenbosch Large Power LV >80A (IND1)", 96.80)):
+            r = _r26(name)
+            hd = (616.24, 171.86, 111.75 if "TOU" in name else 122.51)
+            ld = (223.88 if "TOU" in name else 221.10, 150.00, ld_off)
+            assert _export(r) == pytest.approx(_c(hd, ld), abs=1e-6)
+
+    def test_tshwane_and_saldanha_cents(self):
+        assert _r26("Tshwane MV TOU (11kV)").service_charge_pa == pytest.approx(4701.94 * 12, abs=0.01)
+        assert _r26("Tshwane HV TOU (132kV)").demand_charge_kva == pytest.approx(258.91)
+        for name, basic in (("Saldanha Bay Bulk LV up to 70 kVA", 4895.04),
+                            ("Saldanha Bay Bulk MV Above 1000 kVA", 72029.58)):
+            r = _r26(name)
+            assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+            assert r.demand_charge_kva == pytest.approx(533.09)
+
+
+class TestNew2026Versions:
+    """2026/27 versions for providers that only had 2025/26.
+    name: (basic R/month, demand, capacity R/kVA/month, (HD), (LD) c/kWh, export or None)."""
+
+    RATES = {
+        "Rustenburg TOU MV 11kV": (21926.83, 103.41, 79.72, (1058.98, 308.99, 184.39), (338.87, 229.23, 166.98), None),
+        "Rustenburg Bulk MV 11kV": (5384.48, 91.0, 366.3, 359.48, 228.67, None),
+        "Msunduzi Scale T2 TOU LV": (1158.32, 222.21, 99.39, (799.53, 288.35, 186.78), (305.39, 228.81, 170.58), _c(83.46)),
+        "Msunduzi Scale C LV Large Power": (1243.93, 477.95, 0, 211.93, 211.93, None),
+        "Midvaal Megaflex TOU (>=1 MW)": (0, 205.03, 0, (783.03, 324.23, 196.24), (519.05, 232.91, 183.34), None),
+        "Midvaal Non-Domestic LV (>=100 kVA)": (0, 311.97, 0, 345.07, 345.07, None),
+        "Buffalo City Scale 3B MV Large Power": (20991.4, 418.7, 0, 165.9, 165.9, None),
+        "Buffalo City Scale 4A TOU LV": (4437.1, (3 * 227.5 + 9 * 206.1) / 12, 0,
+                                         (435.9, 370.8, 347.3), (348.8, 312.5, 241.6), _c((300, 190, 190), 190)),
+        "Mbombela Warthog (Very Large TOU MV)": (346065.27, 85.63, 67.97, (904.49, 290.08, 168.04), (310.62, 220.98, 148.6), None),
+        "Mbombela Lion (Bulk LV <=400V)": (4392.8, 164.56, 183.36, 267.71, 267.71, None),
+        "Ephraim Mogale Bulk Commercial 150A": (10789.68, 313.4, 0, 204.99, 204.99, _c(202.52)),
+        "Ephraim Mogale Agriculture Three Phase 80A": (2316.04, 0, 0, 231.3, 231.3, _c(202.52)),
+    }
+
+    @pytest.mark.parametrize("name", sorted(RATES))
+    def test_rates(self, name):
+        basic, demand, cap, hd, ld, export = self.RATES[name]
+        r = _r26(name)
+        assert _cells(r) == pytest.approx(_c(hd, ld), abs=1e-6)
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+        assert (r.demand_charge_kva, r.capacity_charge_kva) == pytest.approx((round(demand, 2), cap))
+        if export is None:
+            assert r.export_hd_peak is None
+        else:
+            assert _export(r) == pytest.approx(export, abs=1e-6)
+
+    @pytest.mark.parametrize("provider", ["Rustenburg", "Msunduzi", "Midvaal", "Buffalo City",
+                                          "City of Mbombela", "Ephraim Mogale"])
+    def test_two_versions_same_tariffs(self, provider):
+        from tariff_engine.rates import _get_raw_tariff_data
+        versions = _get_raw_tariff_data()["providers"][provider]["versions"]
+        assert [v["effective"] for v in versions] == ["2025-07-01", "2026-07-01"]
+        assert set(versions[0]["tariffs"]) == set(versions[1]["tariffs"])
+
+    def test_2025_values_unchanged(self):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        r = get_tariff_rates_for_date("Msunduzi Scale T2 TOU LV", dt.date(2026, 3, 1))
+        assert r.hd_peak != pytest.approx(7.9953)
+
+
+class TestNewProviders2026:
+    """George, Breede Valley, Steve Tshwete and Swartland, 2026/27 only."""
+
+    # name: (basic R/month, demand, capacity, (HD), (LD) c/kWh, export c/kWh or None, schedule)
+    RATES = {
+        "George 2.B General Consumers Three Phase 100A": (105.80 + 3483, 0, 0, 362.80, 362.80, None, "eskom"),
+        "George 2.C Commercial Flex TOU Three Phase 100A": (430.92 + 3483, 0, 0, (791.68, 295.81, 197.32),
+                                                            (328.53, 233.74, 157.26), 103.00, "eskom"),
+        "George 3.C Bulk TOU MV at HV/MV Substation": (7551.73, 118.81, 85.82, (702.89, 265.53, 180.45),
+                                                       (272.89, 208.75, 167.25), 103.00, "eskom"),
+        "Breede Valley SPU3 Three Phase (NMD 100 kVA, 400 V)": (0, 52.17, 0, 340.97, 340.97, 97.69, "eskom"),
+        "Breede Valley LPU2 TOU MV 11 kV (NMD >1 MVA)": (round(808.70 * 365 / 12, 2), 96.52, 76.52, (1030.60, 307.84, 172.80),
+                                                         (330.53, 231.32, 151.27), 97.69, "stellenbosch-2025"),
+        "Steve Tshwete Bulk LV TOU (>80 A)": (4911.93, 117.70, 61.84, (891.24, 340.93, 182.21),
+                                             (423.97, 259.61, 181.67), None, "eskom"),
+        "Steve Tshwete Business Three Phase (up to 80 A)": (126.59, 0, 0, 273.89, 273.89, None, "eskom"),
+        "Swartland Tariff 2 Commercial 20-40 kVA": (1463.04, 0, 0, 367.99, 367.99, None, "eskom"),
+        "Swartland Tariff 3 Bulk Maximum Demand": (3023.03, 581.57, 0, 144.40, 144.40, None, "eskom"),
+        "Swartland Tariff 15 Bulk TOU Net Metering (<1 MVA)": (3023.03 + 41.29, 390.06, 0, (763.88, 231.39, 125.63),
+                                                              (249.18, 171.46, 108.74), 107.05, "eskom"),
+    }
+
+    @pytest.mark.parametrize("name", sorted(RATES))
+    def test_rates(self, name):
+        basic, demand, cap, hd, ld, export, schedule = self.RATES[name]
+        r = _r26(name)
+        assert _cells(r) == pytest.approx(_c(hd, ld), abs=1e-6)
+        assert r.service_charge_pa == pytest.approx(basic * 12, abs=0.01)
+        assert (r.demand_charge_kva, r.capacity_charge_kva) == pytest.approx((demand, cap))
+        assert r.tou_schedule == schedule
+        if export is None:
+            assert r.export_hd_peak is None
+        else:
+            assert _export(r) == pytest.approx(_c(export), abs=1e-6)
+
+    @pytest.mark.parametrize("provider,count", [("George", 5), ("Breede Valley", 6), ("Steve Tshwete", 4), ("Swartland", 10)])
+    def test_listed(self, provider, count):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        from tariff_engine.rates import _get_raw_tariff_data
+        prov = _get_raw_tariff_data()["providers"][provider]
+        assert [v["effective"] for v in prov["versions"]] == ["2026-07-01"]
+        names = set(prov["versions"][0]["tariffs"])
+        assert len(names) == count and names <= set(list_tariffs())
+        # Dates before 2026/27 fall back to the only version.
+        any_name = sorted(names)[0]
+        assert _cells(get_tariff_rates_for_date(any_name, dt.date(2025, 9, 1))) == _cells(_r26(any_name))
