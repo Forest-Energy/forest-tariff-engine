@@ -1,5 +1,68 @@
 # Changelog
 
+## [1.38.0] - 2026-12-20
+
+### Added
+- tariffs: **2026/27 versions (effective 2026-07-01) for six providers that only had 2025/26**: Rustenburg (6 tariffs), Msunduzi (3), Midvaal (4), Buffalo City (4), City of Mbombela (5) and Ephraim Mogale (9). Until now every 2026/27 date priced these on 2025/26 rates. Built by `scripts/add_2026_27_versions.py`. Each version copies the 2025/26 tariff (type, TOU schedule) and sets every rate from the approved 2026/27 source.
+  - Buffalo City Scales 4A and 4C now have seasonal demand charges (cost of supply restructure). `demand_r_kva_month` holds the weighted average (3 x high + 9 x low) / 12, as for Ekurhuleni; the seasonal rates are in `other_charges`. Scales 4A and 4C gain an SSEG feed-in credit (300 c/kWh high-season peak, 190 c/kWh otherwise).
+  - Msunduzi T1 and T2 gain an export credit of 83.46 c/kWh; Ephraim Mogale gains the NERSA feedback tariff 202.52 c/kWh on all tariffs.
+  - Rustenburg: the **legacy charge and generation capacity charge are priced**, at NERSA's values. NERSA and the tariff book both list them as separate lines on every bulk and TOU tariff. The legacy charge is added to every energy rate (as for Eskom) and the generation capacity charge to `capacity_r_kva_month`; `other_charges` lists the parts.
+    - Voltaire and Waterkloof: 23.02 c/kWh and R7.11/kVA. Kroondal and Industries: 24.81 c/kWh and R8.48/kVA. 33 kV: 24.53 c/kWh and R8.40/kVA.
+    - All-in energy, winter / summer c/kWh: Bulk LV 403.67 / 259.21 (Kroondal 405.46 / 261.00); Bulk MV 382.50 / 251.69 (Kroondal 384.29 / 253.48).
+    - Two new names, `Rustenburg Bulk LV 400V (Kroondal and Industries)` and `Rustenburg Bulk MV 11kV (Kroondal and Industries)`. The original names hold the Voltaire and Waterkloof rates.
+  - City of Ekurhuleni Tariff B: `other_charges` now notes that the City prints the two seasons the other way round. No rate change.
+- tariffs: **four new providers, 2026/27 only (effective 2026-07-01)**, 25 tariffs. Built by `scripts/add_2026_27_new_providers.py`. Dates before 1 July 2026 fall back to these rates.
+  - George (5): 2.B General Consumers, 2.C Commercial Flex TOU, 3.1 Bulk TOU LV, 3.B Bulk TOU MV, 3.C Bulk TOU MV at HV/MV substation. SSEG feed-in 103.00 c/kWh on the TOU tariffs.
+  - Breede Valley (6): SPU2, SPU3, SPU4, LPU1 LV and MV, LPU2 TOU MV. SSEG export 97.69 c/kWh. LPU2 uses Breede Valley's own clock (`stellenbosch-2025`).
+  - Steve Tshwete (4): business single and three phase up to 80 A, Bulk LV TOU, Bulk MV TOU.
+  - Swartland (10): Tariff 2 Commercial (three bands), Tariff 3 Bulk Maximum Demand, Tariff 10 Bulk TOU, and the net-metering Tariffs 13, 14 (three bands) and 15 (export 107.05 c/kWh).
+- engine: `demand_charge_kva` in an Eskom tariff may be a dict by supply voltage; the selected voltage's value is used (0 if absent). Scalars work as before.
+- engine: `_TARIFF_ALIASES` in `rates.py` lets a renamed tariff keep resolving under its former name (not listed by `list_tariffs()`).
+- tests: `TestEskomMegaflex2026`, `TestTariffAliases`, `TestRecon2026Corrections`, `TestNew2026Versions`, `TestRustenburg2026Charges`, `TestNewProviders2026`.
+
+### Fixed
+- tariffs: **Eskom Megaflex 2026/27 (effective 2026-04-01) was incomplete.** Built by `scripts/fix_eskom_2026_megaflex.py`. Energy and levies were already right (116 values checked, 0 differences).
+  - Capacity now = generation capacity + network capacity (transmission + distribution + urban low voltage subsidy at 66 kV and above), split like Miniflex and Ruraflex. At >900 km: <500 V R42.66 -> R59.87, 500 V to 66 kV R39.13 -> R62.87, 66 to 132 kV R14.16 -> R45.00, >132 kV R0.00 -> R40.04/kVA.
+  - Network demand charge added: R52.65 / R26.29 / R10.36 / R0.00 per kVA by voltage (was 0).
+  - Service and admin: R215.91 + R21.07 per POD per day (> 1 MVA), key customers R1 216.44 + R21.07. `service_charge_pa` R5 453.10 (the Miniflex <= 100 kVA charge) -> R78 807.15.
+  - Effect: fixed monthly charges on Megaflex sites were understated by roughly R40 to R60/kVA plus about R6 000/month. Rerun Megaflex proposals.
+- tariffs: **2026/27 corrections from the December 2026 three-way reconciliation** (engine vs tariffs folder vs NERSA). Built by `scripts/fix_2026_27_recon.py`. 97 values. Only the 2026-07-01 versions change.
+  - Stellenbosch (11 values): export credits on TOU LV, TOU MV and IND1 moved from the application's avoided-cost credits (LD 269.63 / 162.00 / 122.51) to NERSA's approved values (TOU LD 223.88 / 150.00 / 99.50, HD off-peak 111.75; IND1 LD 221.10 / 150.00 / 96.80 c/kWh).
+  - JB Marks (20): Tariff D LV and MV moved from the 13% application to NERSA's 11% (e.g. LV basic R868.15 -> R852.78, demand R149.04 -> R146.40, HD peak 927.01 -> 910.60 c/kWh). AMR charge R4 083.54 -> R4 011.26.
+  - Newcastle (9): basic charges moved from the draft +9% to the final +6% (Scale 3/3T R1 272.73 -> R1 237.70, 4S/4T R2 737.57 -> R2 662.22, 5S/5T R5 376.89 -> R5 228.91; vacant stand R1 269.59 -> R1 234.65).
+  - Sol Plaatje (37): basic charges were missing on nine tariffs (e.g. Bulk TOU LV < 200 kVA R0 -> R1 542.52, MV R0 -> R4 425.51). Domestic tariffs moved to Council's billed 5.5% (Kimlite 20A 296.28 -> 289.43 c/kWh).
+  - Tshwane (8) and Saldanha Bay (12): one-cent and whole-rand roundings replaced by the gazetted and NERSA values (e.g. Saldanha demand R533.00 -> R533.09/kVA).
+- tariffs: `Midvaal Miniflex TOU (200-5000 kVA)` renamed from a name holding a double-encoded en dash, in both versions. The old name still resolves.
+- tests: Sol Plaatje, JB Marks and Newcastle expectations updated to the corrected values; `test_unsplit_tariff_falls_back_to_network` now uses a municipal tariff because Megaflex is split.
+
+### Sources
+- Every source is filed in the 2026-27 tariffs folder and named in the docstring of the script that loads it. Values were cross-checked against NERSA's "Capturing of approved tariffs 4 August 2026" workbook.
+- Rustenburg: Final MTREF 2026/27, Item 285 (Council 29 May 2026), tariff book pp88-89. Msunduzi: Approved Register of Tariffs and Charges 2026/2027. Midvaal: NERSA Reasons for Decision 2026/27 (+10%). Mbombela: Approved Electricity Tariffs 2026/2027 (Council 29 May 2026). Buffalo City: BCMM Tariff Book 2026/2027 (Council 28 May 2026). Ephraim Mogale: NERSA workbook (Limpopo).
+- George: Tariff Listing 2026/27 v2, pp20-22. Breede Valley: WC025 Approved Budget Tariffs List 2026-2027, 1.2.2. Steve Tshwete: Schedule 1 Final Tariffs 2026-2027, pp17-19. Swartland: WC015 2026-27 Final Tariff Summary, pp4-7.
+- Eskom: Schedule of standard prices 1 April 2026, Table 1, and the workbook sheet "Megaflex NLA".
+
+### Notes
+- **Judgement calls (municipal document vs NERSA):**
+  - Stellenbosch: NERSA's RfD p31 prints TOU LD peak export 233.88; its own +11% and TOU2.1 give 223.88, which is loaded. Confirmed by NERSA's approval letter of 28 May 2026 and the Mayoral Committee item of 17 Jun 2026 (item 7.6.1, Annexure C, "Corrected tariffs to NERSA"), which say the application's avoided-cost export credits were corrected to the phased values. Every Stellenbosch 2026/27 value in the engine appears in that Annexure C.
+  - Sol Plaatje domestic: Council billed 5.5%, below NERSA's approved 8%. The billed values are loaded.
+  - Rustenburg: the book's Bulk MV basic R5 388.84 and energy 349.67 come from a mistyped 2025/26 base; NERSA's R5 384.48 and 359.48 (before the legacy charge) are loaded. The book also prints slightly lower legacy (R0.2282 and R0.2458/kWh) and generation capacity (R7.04 and R8.40/kVA) charges for the bulk and 11 kV TOU tariffs; NERSA's values are loaded.
+  - Buffalo City: NERSA's precise energy rates are loaded (the book rounds to whole cents of a rand). The low-season peak feed-in is not printed; 190 c/kWh is loaded.
+  - George: NERSA's workbook repeats the LV energy for 3.B and swaps 3.C demand and access; the listing is loaded.
+  - Steve Tshwete: LV TOU low-season off-peak 181.67 (municipal) over NERSA's 182.21 (the high-season value repeated).
+- **Confirm before relying on:** Rustenburg legacy and generation capacity charges against a bill (the book gives the generation capacity charge no billing basis; it is priced with the network access charge, on NMD or 12-month maximum demand, as Eskom's is); Ekurhuleni Tariff B and C season order, from a bill of July 2026 or later; George 3.B high-season peak 702.89 (equals 3.C's); Breede Valley LPU2 service R808.70 per day (R24 597.96/month); Swartland Tariff 14 top band printed "41 - 500 kVA" (loaded as 40-50 kVA); Ephraim Mogale Agriculture Three Phase 80A and 150A have no 2026/27 line anywhere, so their 2025/26 energy and basic charges are carried.
+- **Modelling gaps (display only, not priced):** reactive energy on Rustenburg TOU, George, Breede Valley, Steve Tshwete and Megaflex. Rustenburg 2025/26 is unchanged: the 2026/27 book lists 2025/26 legacy (R0.2093 to R0.2255/kWh) and generation capacity (R6.46 or R7.71/kVA) charges that the 2025-07-01 version does not include. Megaflex network demand is applied to monthly maximum demand, not Eskom's chargeable (peak and standard) demand.
+- George and Breede Valley bill per-ampere or per-day charges: George 2.B and 2.C are priced at a 100 A three phase breaker (R11.61/A/phase in `other_charges`).
+- Msunduzi 2025/26 values are about 20% above Msunduzi's own 2025/26 register and Hessequa 2025/26 1.24% above; past-year values are not changed here.
+- TOU clocks: `tou.py` is unchanged. Breede Valley LPU2 uses `stellenbosch-2025`, which matches Breede Valley's own table (p6) hour for hour. Every other new or updated TOU tariff uses the Eskom clock:
+  - Steve Tshwete (pp23-24) and Msunduzi (p41) print the Eskom periods. Steve Tshwete's low-season "20:00 - 21:00" standard overlaps its 18:00 - 21:00 peak and is read as 21:00 - 22:00.
+  - Swartland and Buffalo City print no hours and refer to Eskom's periods.
+  - Rustenburg prints no hours and does not say which clock applies: the Eskom clock is an assumption.
+  - George prints only part of the Eskom clock: no morning hours and no Sunday standard time.
+  - Mbombela (p12 clock picture) and Midvaal (p5) print the older Eskom pattern (the `stellenbosch-2025` hours), while their text says the times follow Eskom's. The Eskom clock is kept; confirm with a bill.
+- Stellenbosch 2026/27 stays on `stellenbosch-2025` (decided 20 Dec 2026). The council-adopted Appendix 3 (section 13, p10) prints that clock. The proposed annexure of 5 Mar 2026 (p9) and the NERSA application of 31 Mar 2026 (Mayco item 7.6.1 of 17 Jun 2026, Annexure A, p95) print the current Eskom hours, and NERSA's letter of 28 May 2026 prints none. Switch only if Stellenbosch or a bill confirms the Eskom hours.
+- Size: about 950 stored values across 17 providers (Eskom included), well over desk-policy's 200 changed lines. Review by provider using the scripts' docstrings.
+- All other providers unchanged from 1.37.0.
+
 ## [1.37.0] - 2026-12-14
 
 ### Fixed

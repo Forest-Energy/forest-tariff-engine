@@ -36,6 +36,15 @@ _TARIFF_DATA_PATH = Path(__file__).parent / "tariff_data.json"
 _raw_tariff_cache: Optional[dict] = None       # raw JSON, loaded once per process
 _tariff_resolved_cache: dict[str, dict] = {}   # display name -> resolved flat dict
 
+# Former tariff names that still resolve, so saved designs keep working after a
+# rename. Old name -> current name. Aliases are not listed by list_tariffs().
+_TARIFF_ALIASES: dict[str, str] = {
+    # 1.38.0: a double-encoded en dash (8 characters, stored since 2025/26) replaced
+    # by a hyphen. Built from code points so the source stays ASCII.
+    "Midvaal Miniflex TOU (200" + "".join(map(chr, (0xC3, 0xA2, 0xE2, 0x201A, 0xAC, 0xE2, 0x20AC, 0x153))) + "5000 kVA)":
+        "Midvaal Miniflex TOU (200-5000 kVA)",
+}
+
 
 def _get_raw_tariff_data() -> dict:
     """Load and cache the raw tariff_data.json (once per process)."""
@@ -168,7 +177,9 @@ def _resolve_from_flat_td(name: str, td: dict) -> dict:
     """
     Resolve a tariff display name to a flat dict from a pre-flattened tariff data dict.
     Shared by _load_tariff_json (latest, cached) and _load_tariff_json_for_date (historical).
+    A former name in _TARIFF_ALIASES resolves to the current tariff.
     """
+    name = _TARIFF_ALIASES.get(name, name)
     # ── Eskom tariffs ────────────────────────────────────────────────────────
     eskom_tariffs = td.get("eskom", {}).get("tariffs", {})
     if name in eskom_tariffs:
@@ -350,7 +361,8 @@ def _resolve_tariff_rates(
         imp = data["import_c_per_kwh"]
         exp = data.get("export_c_per_kwh")
         cap = data.get("capacity_charge_kva", 0.0)
-        # Municipal tariffs have no generation capacity charge.
+        # Municipal capacity is not split: where a municipality bills a generation
+        # capacity charge (Rustenburg), it is part of the combined capacity charge.
         gen_cap = 0.0
         net_cap = cap
 
@@ -361,6 +373,10 @@ def _resolve_tariff_rates(
     # as Eskom voltages do.
     demand = data.get("demand_charge_kva", 0.0)
     supply_voltage: Optional[str] = v if data["type"] == "eskom" else None
+    if isinstance(demand, dict):
+        # Eskom network demand charge by supply voltage (Megaflex): R/kVA/month
+        # on chargeable demand. A voltage without a published value is 0.
+        demand = float(demand.get(supply_voltage) or 0.0)
     surcharge_pct = 0.0
     surcharges = data.get("voltage_surcharge_pct")
     if surcharges:
