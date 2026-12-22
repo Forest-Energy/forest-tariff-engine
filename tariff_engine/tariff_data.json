@@ -4216,7 +4216,21 @@
               },
               "service_r_month": 82.92,
               "capacity_r_kva_month": 27.97,
-              "demand_r_kva_month": 0
+              "demand_r_kva_month": 0,
+              "other_charges": [
+                {
+                  "label": "Energy charge, high demand season (Jun-Aug)",
+                  "value": 423.0,
+                  "unit": "c/kWh",
+                  "note": "Used in calculations. Season labels follow NERSA; the City's schedule (v2026.07.30 p10) prints them the other way round. Not yet confirmed by a bill"
+                },
+                {
+                  "label": "Energy charge, low demand season (Sep-May)",
+                  "value": 335.0,
+                  "unit": "c/kWh",
+                  "note": "Used in calculations. Season labels follow NERSA; the City's schedule (v2026.07.30 p10) prints them the other way round. Not yet confirmed by a bill"
+                }
+              ]
             },
             "CoE Tariff C LV (230/400V)": {
               "type": "municipal_flat",
@@ -5832,7 +5846,45 @@
               "capacity_r_kva_month": 340.16,
               "demand_r_kva_month": 85.05
             },
+            "Rustenburg Bulk LV 400V (Kroondal and Industries)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 349.19,
+                  "S": 349.19,
+                  "O": 349.19
+                },
+                "LD": {
+                  "P": 216.67,
+                  "S": 216.67,
+                  "O": 216.67
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 5581.91,
+              "capacity_r_kva_month": 340.16,
+              "demand_r_kva_month": 85.05
+            },
             "Rustenburg Bulk MV 11kV": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 329.77,
+                  "S": 329.77,
+                  "O": 329.77
+                },
+                "LD": {
+                  "P": 209.77,
+                  "S": 209.77,
+                  "O": 209.77
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 4939.44,
+              "capacity_r_kva_month": 336.02,
+              "demand_r_kva_month": 83.48
+            },
+            "Rustenburg Bulk MV 11kV (Kroondal and Industries)": {
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
@@ -5860,32 +5912,38 @@
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 1058.98,
-                  "S": 308.99,
-                  "O": 184.39
+                  "P": 1082.0,
+                  "S": 332.01,
+                  "O": 207.41
                 },
                 "LD": {
-                  "P": 338.87,
-                  "S": 229.23,
-                  "O": 166.98
+                  "P": 361.89,
+                  "S": 252.25,
+                  "O": 190.0
                 }
               },
               "export_c_per_kwh": null,
               "service_r_month": 21926.83,
-              "capacity_r_kva_month": 79.72,
+              "capacity_r_kva_month": 86.83,
               "demand_r_kva_month": 103.41,
               "other_charges": [
                 {
-                  "label": "Legacy charge",
-                  "value": 0.23,
-                  "unit": "R/kWh",
-                  "note": "Printed rounded in the tariff book; not used in calculations"
+                  "label": "Legacy charge, Voltaire and Waterkloof",
+                  "value": 23.02,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above. Rustenburg publishes no TOU hours: the Eskom clock is assumed"
                 },
                 {
-                  "label": "Generation capacity charge",
-                  "value": 7.04,
+                  "label": "Network access charge",
+                  "value": 79.72,
                   "unit": "R/kVA/month",
-                  "note": "Not used in calculations"
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Voltaire and Waterkloof",
+                  "value": 7.11,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
                 },
                 {
                   "label": "Reactive energy charge, high season",
@@ -5899,32 +5957,38 @@
               "type": "municipal_tou",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 952.5,
-                  "S": 275.42,
-                  "O": 160.67
+                  "P": 977.03,
+                  "S": 299.95,
+                  "O": 185.2
                 },
                 "LD": {
-                  "P": 302.95,
-                  "S": 204.28,
-                  "O": 143.46
+                  "P": 327.48,
+                  "S": 228.81,
+                  "O": 167.99
                 }
               },
               "export_c_per_kwh": null,
               "service_r_month": 19738.55,
-              "capacity_r_kva_month": 68.85,
+              "capacity_r_kva_month": 77.25,
               "demand_r_kva_month": 90.65,
               "other_charges": [
                 {
-                  "label": "Legacy charge",
-                  "value": 0.2453,
-                  "unit": "R/kWh",
-                  "note": "Not used in calculations"
+                  "label": "Legacy charge, Kroondal and Industries",
+                  "value": 24.53,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above. Rustenburg publishes no TOU hours: the Eskom clock is assumed"
                 },
                 {
-                  "label": "Generation capacity charge",
+                  "label": "Network access charge",
+                  "value": 68.85,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Kroondal and Industries",
                   "value": 8.4,
                   "unit": "R/kVA/month",
-                  "note": "Not used in calculations"
+                  "note": "Included above in Network capacity"
                 },
                 {
                   "label": "Reactive energy charge, high season",
@@ -5938,38 +6002,77 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 380.65,
-                  "S": 380.65,
-                  "O": 380.65
+                  "P": 403.67,
+                  "S": 403.67,
+                  "O": 403.67
                 },
                 "LD": {
-                  "P": 236.19,
-                  "S": 236.19,
-                  "O": 236.19
+                  "P": 259.21,
+                  "S": 259.21,
+                  "O": 259.21
                 }
               },
               "export_c_per_kwh": null,
               "service_r_month": 6084.84,
-              "capacity_r_kva_month": 370.81,
+              "capacity_r_kva_month": 377.92,
               "demand_r_kva_month": 92.71,
               "other_charges": [
                 {
                   "label": "Legacy charge, Voltaire and Waterkloof",
-                  "value": 0.2282,
-                  "unit": "R/kWh",
-                  "note": "Not used in calculations"
+                  "value": 23.02,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above"
                 },
+                {
+                  "label": "Network access charge",
+                  "value": 370.81,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Voltaire and Waterkloof",
+                  "value": 7.11,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
+                }
+              ]
+            },
+            "Rustenburg Bulk LV 400V (Kroondal and Industries)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 405.46,
+                  "S": 405.46,
+                  "O": 405.46
+                },
+                "LD": {
+                  "P": 261.0,
+                  "S": 261.0,
+                  "O": 261.0
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 6084.84,
+              "capacity_r_kva_month": 379.29,
+              "demand_r_kva_month": 92.71,
+              "other_charges": [
                 {
                   "label": "Legacy charge, Kroondal and Industries",
-                  "value": 0.2458,
-                  "unit": "R/kWh",
-                  "note": "Not used in calculations"
+                  "value": 24.81,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above"
                 },
                 {
-                  "label": "Generation capacity charge",
-                  "value": 7.04,
+                  "label": "Network access charge",
+                  "value": 370.81,
                   "unit": "R/kVA/month",
-                  "note": "R8.40 in some supply areas; not used in calculations"
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Kroondal and Industries",
+                  "value": 8.48,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
                 }
               ]
             },
@@ -5977,38 +6080,77 @@
               "type": "municipal_flat",
               "energy_c_per_kwh": {
                 "HD": {
-                  "P": 359.48,
-                  "S": 359.48,
-                  "O": 359.48
+                  "P": 382.5,
+                  "S": 382.5,
+                  "O": 382.5
                 },
                 "LD": {
-                  "P": 228.67,
-                  "S": 228.67,
-                  "O": 228.67
+                  "P": 251.69,
+                  "S": 251.69,
+                  "O": 251.69
                 }
               },
               "export_c_per_kwh": null,
               "service_r_month": 5384.48,
-              "capacity_r_kva_month": 366.3,
+              "capacity_r_kva_month": 373.41,
               "demand_r_kva_month": 91.0,
               "other_charges": [
                 {
                   "label": "Legacy charge, Voltaire and Waterkloof",
-                  "value": 0.2282,
-                  "unit": "R/kWh",
-                  "note": "Not used in calculations"
+                  "value": 23.02,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above"
                 },
+                {
+                  "label": "Network access charge",
+                  "value": 366.3,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Voltaire and Waterkloof",
+                  "value": 7.11,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
+                }
+              ]
+            },
+            "Rustenburg Bulk MV 11kV (Kroondal and Industries)": {
+              "type": "municipal_flat",
+              "energy_c_per_kwh": {
+                "HD": {
+                  "P": 384.29,
+                  "S": 384.29,
+                  "O": 384.29
+                },
+                "LD": {
+                  "P": 253.48,
+                  "S": 253.48,
+                  "O": 253.48
+                }
+              },
+              "export_c_per_kwh": null,
+              "service_r_month": 5384.48,
+              "capacity_r_kva_month": 374.78,
+              "demand_r_kva_month": 91.0,
+              "other_charges": [
                 {
                   "label": "Legacy charge, Kroondal and Industries",
-                  "value": 0.2458,
-                  "unit": "R/kWh",
-                  "note": "Not used in calculations"
+                  "value": 24.81,
+                  "unit": "c/kWh",
+                  "note": "Included in every energy rate above"
                 },
                 {
-                  "label": "Generation capacity charge",
-                  "value": 7.04,
+                  "label": "Network access charge",
+                  "value": 366.3,
                   "unit": "R/kVA/month",
-                  "note": "R8.40 in some supply areas; not used in calculations"
+                  "note": "Included above in Network capacity"
+                },
+                {
+                  "label": "Generation capacity charge, Kroondal and Industries",
+                  "value": 8.48,
+                  "unit": "R/kVA/month",
+                  "note": "Included above in Network capacity"
                 }
               ]
             }

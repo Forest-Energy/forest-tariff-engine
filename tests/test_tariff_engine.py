@@ -1280,8 +1280,6 @@ class TestNew2026Versions:
     name: (basic R/month, demand, capacity R/kVA/month, (HD), (LD) c/kWh, export or None)."""
 
     RATES = {
-        "Rustenburg TOU MV 11kV": (21926.83, 103.41, 79.72, (1058.98, 308.99, 184.39), (338.87, 229.23, 166.98), None),
-        "Rustenburg Bulk MV 11kV": (5384.48, 91.0, 366.3, 359.48, 228.67, None),
         "Msunduzi Scale T2 TOU LV": (1158.32, 222.21, 99.39, (799.53, 288.35, 186.78), (305.39, 228.81, 170.58), _c(83.46)),
         "Msunduzi Scale C LV Large Power": (1243.93, 477.95, 0, 211.93, 211.93, None),
         "Midvaal Megaflex TOU (>=1 MW)": (0, 205.03, 0, (783.03, 324.23, 196.24), (519.05, 232.91, 183.34), None),
@@ -1320,6 +1318,47 @@ class TestNew2026Versions:
         from tariff_engine import get_tariff_rates_for_date
         r = get_tariff_rates_for_date("Msunduzi Scale T2 TOU LV", dt.date(2026, 3, 1))
         assert r.hd_peak != pytest.approx(7.9953)
+
+
+class TestRustenburg2026Charges:
+    """Rustenburg's legacy (c/kWh) and generation capacity (R/kVA) charges are priced on top of
+    the published energy and network access rates (NERSA workbook, North West, Rustenburg items 8-13)."""
+
+    # name: (basic R/month, demand, network access, generation capacity, legacy, (HD), (LD) before legacy)
+    NERSA = {
+        "Rustenburg Bulk LV 400V": (6084.84, 92.71, 370.81, 7.11, 23.02, 380.65, 236.19),
+        "Rustenburg Bulk LV 400V (Kroondal and Industries)": (6084.84, 92.71, 370.81, 8.48, 24.81, 380.65, 236.19),
+        "Rustenburg Bulk MV 11kV": (5384.48, 91.0, 366.3, 7.11, 23.02, 359.48, 228.67),
+        "Rustenburg Bulk MV 11kV (Kroondal and Industries)": (5384.48, 91.0, 366.3, 8.48, 24.81, 359.48, 228.67),
+        "Rustenburg TOU MV 11kV": (21926.83, 103.41, 79.72, 7.11, 23.02, (1058.98, 308.99, 184.39), (338.87, 229.23, 166.98)),
+        "Rustenburg TOU HV 33kV": (19738.55, 90.65, 68.85, 8.40, 24.53, (952.5, 275.42, 160.67), (302.95, 204.28, 143.46)),
+    }
+
+    @pytest.mark.parametrize("name", sorted(NERSA))
+    def test_rates_include_both_charges(self, name):
+        basic, demand, access, gen, legacy, hd, ld = self.NERSA[name]
+        r = _r26(name)
+        assert _cells(r) == pytest.approx([v + legacy / 100 for v in _c(hd, ld)], abs=1e-6)
+        assert r.capacity_charge_kva == pytest.approx(access + gen)
+        assert (r.service_charge_pa, r.demand_charge_kva) == pytest.approx((basic * 12, demand), abs=0.01)
+
+    @pytest.mark.parametrize("name", sorted(NERSA))
+    def test_components_listed_for_display(self, name):
+        from tariff_engine.rates import _get_raw_tariff_data
+        t = _get_raw_tariff_data()["providers"]["Rustenburg"]["versions"][-1]["tariffs"][name]
+        _, _, access, gen, legacy, _, _ = self.NERSA[name]
+        by_unit = [(o["value"], o["unit"]) for o in t["other_charges"]]
+        assert by_unit[:3] == [(legacy, "c/kWh"), (access, "R/kVA/month"), (gen, "R/kVA/month")]
+        assert ("Eskom clock is assumed" in t["other_charges"][0]["note"]) == ("TOU" in name)
+
+    @pytest.mark.parametrize("name", ["Rustenburg Bulk LV 400V", "Rustenburg Bulk MV 11kV"])
+    def test_2025_rates_unchanged_and_shared_by_supply_area(self, name):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        a, b = (get_tariff_rates_for_date(n, dt.date(2026, 6, 30)) for n in (name, name + " (Kroondal and Industries)"))
+        assert _cells(a) == _cells(b)
+        assert a.hd_peak == pytest.approx({"Rustenburg Bulk LV 400V": 3.4919, "Rustenburg Bulk MV 11kV": 3.2977}[name])
+        assert a.capacity_charge_kva == b.capacity_charge_kva
 
 
 class TestNewProviders2026:

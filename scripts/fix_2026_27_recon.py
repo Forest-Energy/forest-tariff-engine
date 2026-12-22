@@ -30,6 +30,11 @@ Tshwane: Local Authority Notice 634 of 2026 (Notice 214), Gauteng Provincial Gaz
   2025/26 x 1.088 projection, 1c off on 8 values.
 Saldanha Bay: NERSA Decision and Reasons for Decision FY2026/27, pp19-21. The
   municipal NERSA-approved list (13 July 2026) prints whole rands only.
+Ekurhuleni: display note only, no rate changes. NERSA's workbook lists Tariff B
+  energy B.BR.3 335.00 as low and B.BR.4 423.00 as high demand season; the City's
+  Schedule 2 v2026.07.30 (p10) prints the same amounts the other way round. NERSA's
+  order is loaded (+21.4% and +18.0% on 2025/26; the City's order would be -3.9% and
+  +49.0%). Unconfirmed until a bill from July 2026 or later shows which one is billed.
 """
 import json
 from pathlib import Path
@@ -220,11 +225,25 @@ def saldanha(ed):
         ed.scalar(t[name], "demand_r_kva_month", 533.0, 533.09, name)
 
 
+def ekurhuleni_season_note(ed):
+    t = ed.tariffs("City of Ekurhuleni")["CoE Tariff B Mixed Three Phase"]
+    if t["energy_c_per_kwh"] != six(423.0, 335.0):
+        raise SystemExit(f"CoE Tariff B energy is not 423.00 / 335.00: {t['energy_c_per_kwh']}")
+    note = ("Used in calculations. Season labels follow NERSA; the City's schedule (v2026.07.30 p10) "
+            "prints them the other way round. Not yet confirmed by a bill")
+    rows = [{"label": label, "value": value, "unit": "c/kWh", "note": note} for label, value in (
+        ("Energy charge, high demand season (Jun-Aug)", 423.0),
+        ("Energy charge, low demand season (Sep-May)", 335.0))]
+    if t.get("other_charges") != rows:
+        t["other_charges"] = rows
+        ed.changed += 1
+
+
 def main():
     with open(JSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
     ed = Editor(data)
-    for fn in (stellenbosch, jb_marks, newcastle, sol_plaatje, tshwane, saldanha):
+    for fn in (stellenbosch, jb_marks, newcastle, sol_plaatje, tshwane, saldanha, ekurhuleni_season_note):
         before = ed.changed
         fn(ed)
         print(f"{fn.__name__}: {ed.changed - before} values changed")

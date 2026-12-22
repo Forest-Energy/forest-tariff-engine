@@ -16,9 +16,22 @@ Rustenburg: Final MTREF 2026/27, Item 285 (Council 29 May 2026), Annexure B tari
   book pp88-89, which applies NERSA's 9.01%. NERSA's workbook is loaded: it equals
   the book on 32 of 36 values; the book's Bulk MV 11 kV basic (5 388.84) and
   winter energy (349.67) come from a mistyped 2025/26 base (4 943.44 and 320.77
-  against 4 939.44 and 329.77). The book also bills a legacy charge
-  (R0.2282 to R0.2458/kWh by supply area) and a generation capacity charge
-  (R7.04 or R8.40/kVA) that the engine has never priced; shown in other_charges.
+  against 4 939.44 and 329.77). The book and NERSA also list a legacy
+  charge per kWh and a generation capacity charge per kVA, by supply area, as separate
+  lines on every bulk and TOU tariff. Both are priced here at NERSA's values (workbook,
+  Rustenburg items 8 to 13): the legacy charge is added to every energy rate, as
+  rates.py does for Eskom, and the generation capacity charge to capacity_r_kva_month.
+    Voltaire and Waterkloof (items 8, 10, 13): 23.02 c/kWh, R7.11/kVA
+    Kroondal and Industries (items 9, 11):     24.81 c/kWh, R8.48/kVA
+    33 kV, Kroondal and Industries (item 12):  24.53 c/kWh, R8.40/kVA
+  The book prints R0.2282, R0.2458 and R0.2453/kWh and R7.04 and R8.40/kVA. It gives
+  the generation capacity charge as "R/kVA" with no billing basis; it is priced with
+  the network access charge (highest of NMD or 12-month maximum demand), as Eskom's
+  is. RATES holds the published rates before both charges. The bulk tariffs exist
+  once per supply area: the original names are Voltaire and Waterkloof; the
+  "(Kroondal and Industries)" names are new and copy the 2025/26 rates into the
+  2025-07-01 version so dates before 1 July 2026 resolve. Rustenburg and NERSA
+  publish no TOU hours: the Eskom clock is an assumption.
 Msunduzi: Approved Register of Tariffs and Charges 2026/2027 ("As per Nersa
   Approval"), equal to NERSA on every value. Loaded directly: the engine's
   2025/26 values are about 20% above Msunduzi's own 2025/26 register, so they
@@ -59,7 +72,9 @@ RATES = {
         'Rustenburg TOU MV 11kV': dict(svc=21926.83, dem=103.41, cap=79.72, energy=((1058.98, 308.99, 184.39), (338.87, 229.23, 166.98)), export=None),
         'Rustenburg TOU HV 33kV': dict(svc=19738.55, dem=90.65, cap=68.85, energy=((952.5, 275.42, 160.67), (302.95, 204.28, 143.46)), export=None),
         'Rustenburg Bulk LV 400V': dict(svc=6084.84, dem=92.71, cap=370.81, energy=((380.65, 380.65, 380.65), (236.19, 236.19, 236.19)), export=None),
+        'Rustenburg Bulk LV 400V (Kroondal and Industries)': dict(svc=6084.84, dem=92.71, cap=370.81, energy=((380.65, 380.65, 380.65), (236.19, 236.19, 236.19)), export=None),
         'Rustenburg Bulk MV 11kV': dict(svc=5384.48, dem=91.0, cap=366.3, energy=((359.48, 359.48, 359.48), (228.67, 228.67, 228.67)), export=None),
+        'Rustenburg Bulk MV 11kV (Kroondal and Industries)': dict(svc=5384.48, dem=91.0, cap=366.3, energy=((359.48, 359.48, 359.48), (228.67, 228.67, 228.67)), export=None),
     },
     'Msunduzi': {
         'Msunduzi Scale C LV Large Power': dict(svc=1243.93, dem=477.95, cap=0.0, energy=((211.93, 211.93, 211.93), (211.93, 211.93, 211.93)), export=None),
@@ -98,21 +113,46 @@ RATES = {
     },
 }
 
-RUSTENBURG_OTHER = {
-    "Rustenburg TOU MV 11kV": [
-        ("Legacy charge", 0.23, "R/kWh", "Printed rounded in the tariff book; not used in calculations"),
-        ("Generation capacity charge", 7.04, "R/kVA/month", "Not used in calculations"),
-        ("Reactive energy charge, high season", 51.10, "c/kVArh", "Not used in calculations")],
-    "Rustenburg TOU HV 33kV": [
-        ("Legacy charge", 0.2453, "R/kWh", "Not used in calculations"),
-        ("Generation capacity charge", 8.40, "R/kVA/month", "Not used in calculations"),
-        ("Reactive energy charge, high season", 47.05, "c/kVArh", "Not used in calculations")],
+KROONDAL = " (Kroondal and Industries)"
+# name: (supply area, legacy c/kWh, generation capacity R/kVA/month, winter reactive c/kVArh)
+RUSTENBURG_ADDED = {
+    "Rustenburg TOU MV 11kV": ("Voltaire and Waterkloof", 23.02, 7.11, 51.10),
+    "Rustenburg TOU HV 33kV": ("Kroondal and Industries", 24.53, 8.40, 47.05),
+    "Rustenburg Bulk LV 400V": ("Voltaire and Waterkloof", 23.02, 7.11, None),
+    "Rustenburg Bulk LV 400V" + KROONDAL: ("Kroondal and Industries", 24.81, 8.48, None),
+    "Rustenburg Bulk MV 11kV": ("Voltaire and Waterkloof", 23.02, 7.11, None),
+    "Rustenburg Bulk MV 11kV" + KROONDAL: ("Kroondal and Industries", 24.81, 8.48, None),
 }
-for _n in ("Rustenburg Bulk LV 400V", "Rustenburg Bulk MV 11kV"):
-    RUSTENBURG_OTHER[_n] = [
-        ("Legacy charge, Voltaire and Waterkloof", 0.2282, "R/kWh", "Not used in calculations"),
-        ("Legacy charge, Kroondal and Industries", 0.2458, "R/kWh", "Not used in calculations"),
-        ("Generation capacity charge", 7.04, "R/kVA/month", "R8.40 in some supply areas; not used in calculations")]
+
+
+def add_rustenburg_charges(name, t):
+    """Add the legacy and generation capacity charges to the published rates in t."""
+    area, legacy, gen, reactive = RUSTENBURG_ADDED[name]
+    access = t["capacity_r_kva_month"]
+    t["energy_c_per_kwh"] = {s: {p: round(v + legacy, 2) for p, v in cells.items()}
+                             for s, cells in t["energy_c_per_kwh"].items()}
+    t["capacity_r_kva_month"] = round(access + gen, 2)
+    clock = "" if reactive is None else ". Rustenburg publishes no TOU hours: the Eskom clock is assumed"
+    rows = [
+        (f"Legacy charge, {area}", legacy, "c/kWh", "Included in every energy rate above" + clock),
+        ("Network access charge", access, "R/kVA/month", "Included above in Network capacity"),
+        (f"Generation capacity charge, {area}", gen, "R/kVA/month", "Included above in Network capacity"),
+    ]
+    if reactive is not None:
+        rows.append(("Reactive energy charge, high season", reactive, "c/kVArh", "Not used in calculations"))
+    t["other_charges"] = [{"label": l, "value": v, "unit": u, "note": n} for l, v, u, n in rows]
+
+
+def split_rustenburg_2025(tariffs):
+    """Add the Kroondal names to the 2025/26 version, each after the tariff it copies."""
+    out = {}
+    for name, t in tariffs.items():
+        if name.endswith(KROONDAL):
+            continue
+        out[name] = t
+        if name + KROONDAL in RUSTENBURG_ADDED:
+            out[name + KROONDAL] = copy.deepcopy(t)
+    return out
 
 
 def block(b):
@@ -132,6 +172,8 @@ def main():
     for provider, table in rates.items():
         prov = data["providers"][provider]
         base = next(v for v in prov["versions"] if v["effective"] == "2025-07-01")
+        if provider == "Rustenburg":
+            base["tariffs"] = split_rustenburg_2025(base["tariffs"])
         assert set(base["tariffs"]) == set(table), (provider, sorted(set(base["tariffs"]) ^ set(table)))
         tariffs = {}
         for name, r in table.items():
@@ -159,8 +201,8 @@ def main():
                     {"label": "Demand charge, low demand season (Sep-May)", "value": low, "unit": "R/kVA/month", "note": note},
                 ]
             t["demand_r_kva_month"] = demand
-            if name in RUSTENBURG_OTHER:
-                t["other_charges"] = [{"label": l, "value": v, "unit": u, "note": n} for l, v, u, n in RUSTENBURG_OTHER[name]]
+            if name in RUSTENBURG_ADDED:
+                add_rustenburg_charges(name, t)
             tariffs[name] = t
         prov["versions"] = [v for v in prov["versions"] if v["effective"] != EFFECTIVE]
         prov["versions"].append({"effective": EFFECTIVE, "tariffs": tariffs})

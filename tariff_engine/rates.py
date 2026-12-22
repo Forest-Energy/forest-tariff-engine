@@ -361,7 +361,8 @@ def _resolve_tariff_rates(
         imp = data["import_c_per_kwh"]
         exp = data.get("export_c_per_kwh")
         cap = data.get("capacity_charge_kva", 0.0)
-        # Municipal tariffs have no generation capacity charge.
+        # Municipal capacity is not split: where a municipality bills a generation
+        # capacity charge (Rustenburg), it is part of the combined capacity charge.
         gen_cap = 0.0
         net_cap = cap
 
