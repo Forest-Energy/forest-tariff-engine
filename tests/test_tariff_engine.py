@@ -1408,3 +1408,62 @@ class TestNewProviders2026:
         # Dates before 2026/27 fall back to the only version.
         any_name = sorted(names)[0]
         assert _cells(get_tariff_rates_for_date(any_name, dt.date(2025, 9, 1))) == _cells(_r26(any_name))
+
+
+# ============================================================================
+# 1.39.0 - Eskom Landrate and Businessrate, all sizes
+# ============================================================================
+
+# Eskom Schedule of Standard Prices, non-local authority, ex VAT, as printed:
+# energy, ancillary, network demand, electrification (c/kWh), then network capacity,
+# service and administration, generation capacity (R/POD/day).
+# 2025/26 p25 Table 8 and p37 Table 18; 2026/27 p21 Table 5 and p43 Table 20.
+ESKOM_FLAT = {
+    "2025-04-01": {
+        "Eskom Landrate 1": (224.93, 0.41, 61.66, 0, 62.20, 24.50, 2.71),
+        "Eskom Landrate 2": (224.93, 0.41, 61.66, 0, 96.99, 24.50, 5.37),
+        "Eskom Landrate 3": (224.93, 0.41, 61.66, 0, 155.32, 24.50, 10.50),
+        "Eskom Landrate 4": (369.32, 0.41, 61.66, 0, 45.92, 0, 1.78),
+        "Eskom Businessrate 1": (224.93, 0.41, 14.54, 4.94, 20.34, 14.70, 1.98),
+        "Eskom Businessrate 2": (224.93, 0.41, 14.54, 4.94, 30.21, 14.70, 2.95),
+        "Eskom Businessrate 3": (224.93, 0.41, 14.54, 4.94, 75.38, 14.70, 7.37),
+        "Eskom Businessrate 4": (350.09, 0.41, 14.54, 4.94, 0, 0, 0),
+    },
+    "2026-04-01": {
+        "Eskom Landrate 1": (242.90, 0.45, 67.06, 0, 67.65, 26.65, 4.11),
+        "Eskom Landrate 2": (242.90, 0.45, 67.06, 0, 105.49, 26.65, 8.15),
+        "Eskom Landrate 3": (242.90, 0.45, 67.06, 0, 168.93, 26.65, 15.93),
+        "Eskom Landrate 4": (398.82, 0.45, 67.06, 0, 49.94, 0, 2.70),
+        "Eskom Businessrate 1": (242.90, 0.45, 15.81, 5.37, 22.12, 15.99, 3.00),
+        "Eskom Businessrate 2": (242.90, 0.45, 15.81, 5.37, 32.86, 15.99, 4.48),
+        "Eskom Businessrate 3": (242.90, 0.45, 15.81, 5.37, 81.98, 15.99, 11.18),
+        "Eskom Businessrate 4": (378.06, 0.45, 15.81, 5.37, 0, 0, 0),
+    },
+}
+
+
+class TestEskomFlatSizes:
+    @pytest.mark.parametrize("effective,name", [(e, n) for e in ESKOM_FLAT for n in ESKOM_FLAT[e]])
+    def test_published_rates(self, effective, name):
+        import datetime as dt
+        from tariff_engine import get_tariff_rates_for_date
+        *c_per_kwh, capacity, service, generation = ESKOM_FLAT[effective][name]
+        r = get_tariff_rates_for_date(name, dt.date.fromisoformat(effective))
+        assert _cells(r) == pytest.approx((sum(c_per_kwh) / 100,) * 6, abs=1e-6)
+        assert r.service_charge_pa == pytest.approx((capacity + service + generation) * 365, abs=0.01)
+        assert (r.admin_charge_pa, r.capacity_charge_kva, r.demand_charge_kva) == (0, 0, 0)
+        assert _export(r) == (None,) * 6
+
+    @pytest.mark.parametrize("name", sorted(ESKOM_FLAT["2026-04-01"]))
+    def test_listed_and_latest_is_2026(self, name):
+        assert name in list_tariffs()
+        assert get_tariff_rates(name).hd_peak == pytest.approx(sum(ESKOM_FLAT["2026-04-01"][name][:4]) / 100, abs=1e-6)
+
+    @pytest.mark.parametrize("effective,r_day", [("2025-04-01", 87.00), ("2026-04-01", 94.62)])
+    def test_landrate_dx_is_shown_but_is_not_a_tariff(self, effective, r_day):
+        # A fixed charge for a supply without a meter: no energy rate, so never a listed tariff.
+        from tariff_engine.rates import _get_raw_tariff_data
+        version = next(v for v in _get_raw_tariff_data()["eskom"]["versions"] if v["effective"] == effective)
+        assert {n for n in version["tariffs"] if "rate " in n} == set(ESKOM_FLAT[effective])
+        (row,) = version["tariffs"]["Eskom Landrate 4"]["other_charges"]
+        assert (row["value"], row["unit"]) == (r_day, "R/POD/day")

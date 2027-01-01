@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.39.0] - 2027-01-01
+
+### Added
+- tariffs: **Eskom Landrate 1 and 4, Businessrate 1 and 4** (non-local authority), for 2025/26 (effective 2025-04-01) and 2026/27 (effective 2026-04-01). Sizes 2 and 3 were already there. Built by `scripts/add_eskom_landrate_businessrate_sizes.py` with the same builders and rules as sizes 2 and 3.
+  - All-in energy, c/kWh ex VAT (2025/26, 2026/27): Landrate 1 287.00, 310.41 (as sizes 2 and 3); Landrate 4 431.39, 466.33; Businessrate 1 244.82, 264.53 (as sizes 2 and 3); Businessrate 4 369.98, 399.69.
+  - Fixed charges, R/POD/day ex VAT (2025/26, 2026/27): Landrate 1 89.41, 98.41; Landrate 4 47.70, 52.64; Businessrate 1 37.02, 41.11; Businessrate 4 none.
+- tests: `TestEskomFlatSizes`, every size in both years against the published tables. Sizes 2 and 3 had no test.
+
+### Sources
+- 2025/26: Eskom Schedule of Standard Prices 2025/26, p25 Table 8 and p37 Table 18. Version 2 (24 April 2025) prints the same two tables as the 1 April 2025 version.
+- 2026/27: Eskom Schedule of Standard Prices 1 April 2026, p21 Table 5 and p43 Table 20.
+- Every value agrees with Eskom's tariff booklets for 2025/26 and 2026/27.
+
+### Notes
+- **Size 4 has its own energy rate** in both families, about 50% above sizes 1 to 3, in return for a lower fixed charge (Landrate 4) or none (Businessrate 4). Code that takes the energy rate to be the same for every size is wrong for size 4.
+- **Landrate Dx is not a tariff here.** It is one fixed charge (R87.00 and R94.62 per day) for a supply of up to 5 kVA without a meter. It has no energy rate, and a listed tariff must have one (1.29.1). `Eskom Landrate 4`, on which Eskom bases it, shows it in `other_charges` (display only).
+- All other tariffs and rates unchanged from 1.38.0. Total tariff count 166 -> 170.
+
 ## [1.38.0] - 2026-12-20
 
 ### Added
