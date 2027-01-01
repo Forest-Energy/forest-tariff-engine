@@ -1198,6 +1198,214 @@
             },
             "service_charge_pa": 35569.25,
             "demand_charge_kva": 0.0
+          },
+          "Eskom Landrate 1": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 224.93,
+                    "S": 224.93,
+                    "O": 224.93
+                  },
+                  "LD": {
+                    "P": 224.93,
+                    "S": 224.93,
+                    "O": 224.93
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.41
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 61.66,
+                  "S": 61.66,
+                  "O": 61.66
+                }
+              },
+              "electrification_c_per_kwh": 0,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 32634.65,
+            "demand_charge_kva": 0.0
+          },
+          "Eskom Landrate 4": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 369.32,
+                    "S": 369.32,
+                    "O": 369.32
+                  },
+                  "LD": {
+                    "P": 369.32,
+                    "S": 369.32,
+                    "O": 369.32
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.41
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 61.66,
+                  "S": 61.66,
+                  "O": 61.66
+                }
+              },
+              "electrification_c_per_kwh": 0,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 17410.5,
+            "demand_charge_kva": 0.0,
+            "other_charges": [
+              {
+                "label": "Landrate Dx, fixed charge instead of all others",
+                "value": 87.0,
+                "unit": "R/POD/day",
+                "note": "Single-phase supply up to 5 kVA without a meter; not used in calculations"
+              }
+            ]
+          },
+          "Eskom Businessrate 1": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 224.93,
+                    "S": 224.93,
+                    "O": 224.93
+                  },
+                  "LD": {
+                    "P": 224.93,
+                    "S": 224.93,
+                    "O": 224.93
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.41
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 14.54,
+                  "S": 14.54,
+                  "O": 14.54
+                }
+              },
+              "electrification_c_per_kwh": 4.94,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 13512.3,
+            "demand_charge_kva": 0.0
+          },
+          "Eskom Businessrate 4": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 350.09,
+                    "S": 350.09,
+                    "O": 350.09
+                  },
+                  "LD": {
+                    "P": 350.09,
+                    "S": 350.09,
+                    "O": 350.09
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.41
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 14.54,
+                  "S": 14.54,
+                  "O": 14.54
+                }
+              },
+              "electrification_c_per_kwh": 4.94,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 0.0,
+            "demand_charge_kva": 0.0
           }
         }
       },
@@ -2914,6 +3122,214 @@
               }
             },
             "service_charge_pa": 39839.75,
+            "demand_charge_kva": 0.0
+          },
+          "Eskom Landrate 1": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 242.9,
+                    "S": 242.9,
+                    "O": 242.9
+                  },
+                  "LD": {
+                    "P": 242.9,
+                    "S": 242.9,
+                    "O": 242.9
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.45
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 67.06,
+                  "S": 67.06,
+                  "O": 67.06
+                }
+              },
+              "electrification_c_per_kwh": 0,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 35919.65,
+            "demand_charge_kva": 0.0
+          },
+          "Eskom Landrate 4": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 398.82,
+                    "S": 398.82,
+                    "O": 398.82
+                  },
+                  "LD": {
+                    "P": 398.82,
+                    "S": 398.82,
+                    "O": 398.82
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.45
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 67.06,
+                  "S": 67.06,
+                  "O": 67.06
+                }
+              },
+              "electrification_c_per_kwh": 0,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 19213.6,
+            "demand_charge_kva": 0.0,
+            "other_charges": [
+              {
+                "label": "Landrate Dx, fixed charge instead of all others",
+                "value": 94.62,
+                "unit": "R/POD/day",
+                "note": "Single-phase supply up to 5 kVA without a meter; not used in calculations"
+              }
+            ]
+          },
+          "Eskom Businessrate 1": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 242.9,
+                    "S": 242.9,
+                    "O": 242.9
+                  },
+                  "LD": {
+                    "P": 242.9,
+                    "S": 242.9,
+                    "O": 242.9
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.45
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 15.81,
+                  "S": 15.81,
+                  "O": 15.81
+                }
+              },
+              "electrification_c_per_kwh": 5.37,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 15005.15,
+            "demand_charge_kva": 0.0
+          },
+          "Eskom Businessrate 4": {
+            "zones": [
+              "Non-local Authority"
+            ],
+            "voltages": [
+              "<500V"
+            ],
+            "default_zone": "Non-local Authority",
+            "default_voltage": "<500V",
+            "energy_c_per_kwh": {
+              "Non-local Authority": {
+                "<500V": {
+                  "HD": {
+                    "P": 378.06,
+                    "S": 378.06,
+                    "O": 378.06
+                  },
+                  "LD": {
+                    "P": 378.06,
+                    "S": 378.06,
+                    "O": 378.06
+                  }
+                }
+              }
+            },
+            "levies_c_per_kwh": {
+              "legacy_c_per_kwh": {
+                "<500V": 0
+              },
+              "ancillary_c_per_kwh": {
+                "<500V": 0.45
+              },
+              "network_demand_c_per_kwh": {
+                "<500V": {
+                  "P": 15.81,
+                  "S": 15.81,
+                  "O": 15.81
+                }
+              },
+              "electrification_c_per_kwh": 5.37,
+              "affordability_c_per_kwh": 0
+            },
+            "capacity_r_kva_month": {
+              "Non-local Authority": {
+                "<500V": 0
+              }
+            },
+            "service_charge_pa": 0.0,
             "demand_charge_kva": 0.0
           }
         },
